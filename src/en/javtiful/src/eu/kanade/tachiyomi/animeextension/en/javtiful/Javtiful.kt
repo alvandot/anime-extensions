@@ -161,6 +161,7 @@ abstract class Javtiful : AniSource() {
                 SEpisode.create().apply {
                     url = video.url
                     name = video.title
+                    preview_url = video.thumbnail_url
                     episode_number = (videos.size - index).toFloat()
                 }
             },
@@ -188,6 +189,7 @@ abstract class Javtiful : AniSource() {
                 listOf(SEpisode.create().apply {
                     url = anime.url
                     name = anime.title
+                    preview_url = anime.thumbnail_url
                     episode_number = 1F
                 })
             } else {
