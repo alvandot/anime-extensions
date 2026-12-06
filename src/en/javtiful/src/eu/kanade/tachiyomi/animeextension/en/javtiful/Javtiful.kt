@@ -27,13 +27,16 @@ import org.jsoup.nodes.Document
 
 @Source
 abstract class Javtiful : AniSource() {
-    override val supportsLatest = true
+    private val isArtistDirectory get() = name == "Javtiful (Artists)"
 
-    override suspend fun getPopularAnime(page: Int): AnimesPage = fetchListing("/videos", page, "sort" to "most_viewed")
+    override val supportsLatest get() = !isArtistDirectory
+
+    override suspend fun getPopularAnime(page: Int): AnimesPage =
+        if (isArtistDirectory) fetchArtists(page, "", ArtistSort.POPULAR) else fetchListing("/videos", page, "sort" to "most_viewed")
 
     override suspend fun getLatestUpdates(page: Int): AnimesPage = fetchListing("/videos", page)
 
-    override fun getFilterList() = AnimeFilterList(
+    override fun getFilterList(): AnimeFilterList = if (isArtistDirectory) AnimeFilterList(ArtistSortFilter()) else AnimeFilterList(
         SortFilter(),
         VideoTypeFilter(),
         AnimeFilter.Header("Enter a search term to filter by category."),
@@ -41,7 +44,12 @@ abstract class Javtiful : AniSource() {
     )
 
     override suspend fun getSearchAnime(page: Int, query: String, filters: AnimeFilterList): AnimesPage {
-        val sort = filters.filterIsInstance<SortFilter>().firstOrNull()?.selected ?: SortOption.RELEVANT
+        if (isArtistDirectory) {
+            val sort = filters.filterIsInstance<ArtistSortFilter>().firstOrNull()?.selected ?: ArtistSort.POPULAR
+            return fetchArtists(page, query.trim(), sort)
+        }
+
+        val sort = filters.filterIsInstance<SortFilter>().firstOrNull()?.selected ?: SortOption.POPULAR
         val videoType = filters.filterIsInstance<VideoTypeFilter>().firstOrNull()?.selected ?: VideoType.ALL
         val categories = filters.filterIsInstance<CategoryFilter>().firstOrNull()?.state.orEmpty().filter { it.state }
         if (query.isBlank()) {
@@ -67,12 +75,15 @@ abstract class Javtiful : AniSource() {
             parameters.forEach { (name, value) -> addQueryParameter(name, value) }
             if (page > 1) addQueryParameter("page", page.toString())
         }.build()
-        val document = client.get(listingUrl).use { it.asJsoup() }
+        return parseVideos(client.get(listingUrl).use { it.asJsoup() }, listingUrl.host, page)
+    }
+
+    private fun parseVideos(document: Document, host: String, page: Int): AnimesPage {
         val items = document.select(".front-video-card, .video-card").mapNotNull { card ->
             if (card.hasClass("video-card--partner") || card.hasClass("front-partner-card")) return@mapNotNull null
             val link = card.selectFirst(".front-video-title[href], .video-card__title[href], a[href*=\"/video/\"]") ?: return@mapNotNull null
             val url = link.absUrl("href").toHttpUrlOrNull() ?: return@mapNotNull null
-            if (url.host != listingUrl.host || "video" !in url.pathSegments) return@mapNotNull null
+            if (url.host != host || "video" !in url.pathSegments) return@mapNotNull null
             val titleLink = card.selectFirst(".front-video-title, .video-card__title")
             val name = titleLink?.text().orEmpty().ifBlank { titleLink?.attr("title").orEmpty() }
                 .ifBlank { link.attr("title") }.ifBlank { url.pathSegments.last().replace('-', ' ') }
@@ -86,11 +97,74 @@ abstract class Javtiful : AniSource() {
                 }
             }
         }.distinctBy { it.url }
-        val hasNext = items.isNotEmpty() && document.select("a[rel=next], .front-pagination a, .pagination a").any { link ->
+        return AnimesPage(items, items.isNotEmpty() && hasNextPage(document, page))
+    }
+
+    private fun hasNextPage(document: Document, page: Int): Boolean =
+        document.select("a[rel=next], .front-pagination a, .pagination a").any { link ->
             val next = link.absUrl("href").toHttpUrlOrNull()?.queryParameter("page")?.toIntOrNull()
             next != null && next > page
         }
-        return AnimesPage(items, hasNext)
+
+    private suspend fun fetchArtists(page: Int, query: String, sort: ArtistSort): AnimesPage {
+        val directory = (baseUrl + "/actresses").toHttpUrl().newBuilder().apply {
+            if (query.isNotEmpty()) addQueryParameter("q", query)
+            if (page > 1) addQueryParameter("page", page.toString())
+        }.build()
+        val document = client.get(directory).use { it.asJsoup() }
+        val artists = document.select(".directory-card--actress").mapNotNull { card ->
+            val profile = card.selectFirst("a.directory-card__link[href]")?.absUrl("href")?.toHttpUrlOrNull()
+                ?: return@mapNotNull null
+            if (profile.host != directory.host || "actress" !in profile.pathSegments) return@mapNotNull null
+            val artistName = card.selectFirst(".directory-card__name")?.text()?.takeIf(String::isNotBlank)
+                ?: return@mapNotNull null
+            SAnime.create().apply {
+                title = artistName
+                setUrlWithoutDomain(profile.newBuilder().apply {
+                    sort.value?.let { setQueryParameter("sort", it) }
+                }.build().toString())
+                thumbnail_url = card.selectFirst("img[src]")?.absUrl("src")
+                description = card.selectFirst(".directory-card__count")?.text()
+            }
+        }.distinctBy { it.url }
+        return AnimesPage(artists, artists.isNotEmpty() && hasNextPage(document, page))
+    }
+
+    private suspend fun fetchArtistUpdate(
+        anime: SAnime,
+        episodes: List<SEpisode>,
+        fetchDetails: Boolean,
+        fetchEpisodes: Boolean,
+    ): SAnimeUpdate {
+        if (!fetchDetails && !fetchEpisodes) return SAnimeUpdate(anime, episodes)
+        val profile = getAnimeUrl(anime).toHttpUrl()
+        val document = client.get(profile).use { it.asJsoup() }
+        if (fetchDetails) {
+            document.selectFirst(".profile-summary__copy h2")?.text()?.takeIf(String::isNotBlank)?.let { anime.title = it }
+            document.selectFirst("meta[property=og:image]")?.absUrl("content")?.takeIf(String::isNotBlank)?.let { anime.thumbnail_url = it }
+        }
+        if (!fetchEpisodes) return SAnimeUpdate(anime, episodes)
+
+        val videos = linkedMapOf<String, SAnime>()
+        var page = 1
+        var listing = parseVideos(document, profile.host, page)
+        while (true) {
+            val priorCount = videos.size
+            listing.animes.forEach { videos.putIfAbsent(it.url, it) }
+            if (!listing.hasNextPage || videos.size == priorCount) break
+            val next = profile.newBuilder().setQueryParameter("page", (++page).toString()).build()
+            listing = parseVideos(client.get(next).use { it.asJsoup() }, profile.host, page)
+        }
+        return SAnimeUpdate(
+            anime,
+            videos.values.mapIndexed { index, video ->
+                SEpisode.create().apply {
+                    url = video.url
+                    name = video.title
+                    episode_number = (videos.size - index).toFloat()
+                }
+            },
+        )
     }
 
     override suspend fun fetchAnimeUpdate(
@@ -99,6 +173,7 @@ abstract class Javtiful : AniSource() {
         fetchDetails: Boolean,
         fetchEpisodes: Boolean,
     ): SAnimeUpdate {
+        if (isArtistDirectory) return fetchArtistUpdate(anime, episodes, fetchDetails, fetchEpisodes)
         if (fetchDetails) {
             val document = client.get(getAnimeUrl(anime)).use { it.asJsoup() }
             document.selectFirst("meta[property=og:title]")?.attr("content")?.takeIf(String::isNotBlank)?.let { anime.title = it }
@@ -222,13 +297,25 @@ abstract class Javtiful : AniSource() {
         val retryCdnOrigin: String = "",
     )
 
+    private enum class ArtistSort(val label: String, val value: String?) {
+        POPULAR("Most viewed", "popular"),
+        LATEST("Latest", null),
+        TODAY("Added today", "added_today"),
+        WEEK("Added this week", "added_week"),
+        MONTH("Added this month", "added_month"),
+    }
+
+    private class ArtistSortFilter : AnimeFilter.Select<String>("Sort artist videos by", ArtistSort.entries.map { it.label }.toTypedArray()) {
+        val selected: ArtistSort get() = ArtistSort.entries[state]
+    }
+
     private enum class SortOption(val label: String, val searchValue: String, val catalogValue: String) {
         RELEVANT("Default", "relevant", "most_viewed"),
         LATEST("Latest", "latest", ""),
         POPULAR("Popular", "popular", "most_viewed"),
     }
 
-    private class SortFilter : AnimeFilter.Select<String>("Sort by", SortOption.entries.map { it.label }.toTypedArray()) {
+    private class SortFilter : AnimeFilter.Select<String>("Sort by", SortOption.entries.map { it.label }.toTypedArray(), SortOption.POPULAR.ordinal) {
         val selected: SortOption get() = SortOption.entries[state]
     }
 
