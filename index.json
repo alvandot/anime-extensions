@@ -972,6 +972,26 @@
         ]
       },
       {
+        "name": "Javtiful",
+        "packageName": "eu.kanade.tachiyomi.animeextension.en.javtiful",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-en.javtiful-v16.6.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.en.javtiful.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "6",
+        "versionName": "16.6",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "6812869655461392297",
+            "name": "Javtiful",
+            "language": "en",
+            "homeUrl": "https://javtiful.com"
+          }
+        ]
+      },
+      {
         "name": "AnimeIndo",
         "packageName": "eu.kanade.tachiyomi.animeextension.id.animeindo",
         "resources": {
