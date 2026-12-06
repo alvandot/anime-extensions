@@ -1,5 +1,6 @@
 package eu.kanade.tachiyomi.animeextension.en.javtiful
 
+import eu.kanade.tachiyomi.animesource.model.AnimeFilter
 import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
 import eu.kanade.tachiyomi.animesource.model.AnimesPage
 import eu.kanade.tachiyomi.animesource.model.Hoster
@@ -32,12 +33,38 @@ abstract class Javtiful : AniSource() {
 
     override suspend fun getLatestUpdates(page: Int): AnimesPage = fetchListing("/videos", page)
 
-    override suspend fun getSearchAnime(page: Int, query: String, filters: AnimeFilterList): AnimesPage =
-        if (query.isBlank()) getPopularAnime(page) else fetchListing("/search", page, "q" to query)
+    override fun getFilterList() = AnimeFilterList(
+        SortFilter(),
+        VideoTypeFilter(),
+        AnimeFilter.Header("Enter a search term to filter by category."),
+        CategoryFilter(),
+    )
 
-    private suspend fun fetchListing(path: String, page: Int, parameter: Pair<String, String>? = null): AnimesPage {
+    override suspend fun getSearchAnime(page: Int, query: String, filters: AnimeFilterList): AnimesPage {
+        val sort = filters.filterIsInstance<SortFilter>().firstOrNull()?.selected ?: SortOption.RELEVANT
+        val videoType = filters.filterIsInstance<VideoTypeFilter>().firstOrNull()?.selected ?: VideoType.ALL
+        val categories = filters.filterIsInstance<CategoryFilter>().firstOrNull()?.state.orEmpty().filter { it.state }
+        if (query.isBlank()) {
+            require(categories.isEmpty()) { "Enter a search term to filter by category." }
+            return if (sort.catalogValue.isEmpty()) {
+                fetchListing(videoType.path, page)
+            } else {
+                fetchListing(videoType.path, page, "sort" to sort.catalogValue)
+            }
+        }
+
+        val parameters = buildList {
+            add("q" to query.trim())
+            add("sort" to sort.searchValue)
+            videoType.searchValue?.let { add("video_type" to it) }
+            categories.forEach { add("categories[]" to it.id) }
+        }
+        return fetchListing("/search", page, *parameters.toTypedArray())
+    }
+
+    private suspend fun fetchListing(path: String, page: Int, vararg parameters: Pair<String, String>): AnimesPage {
         val listingUrl = (baseUrl + path).toHttpUrl().newBuilder().apply {
-            parameter?.let { (name, value) -> addQueryParameter(name, value) }
+            parameters.forEach { (name, value) -> addQueryParameter(name, value) }
             if (page > 1) addQueryParameter("page", page.toString())
         }.build()
         val document = client.get(listingUrl).use { it.asJsoup() }
@@ -193,6 +220,56 @@ abstract class Javtiful : AniSource() {
         val size: Int? = null,
         val wafAliasRetry: String = "",
         val retryCdnOrigin: String = "",
+    )
+
+    private enum class SortOption(val label: String, val searchValue: String, val catalogValue: String) {
+        RELEVANT("Default", "relevant", "most_viewed"),
+        LATEST("Latest", "latest", ""),
+        POPULAR("Popular", "popular", "most_viewed"),
+    }
+
+    private class SortFilter : AnimeFilter.Select<String>("Sort by", SortOption.entries.map { it.label }.toTypedArray()) {
+        val selected: SortOption get() = SortOption.entries[state]
+    }
+
+    private enum class VideoType(val label: String, val searchValue: String?, val path: String) {
+        ALL("All", null, "/videos"),
+        CENSORED("Censored", "censored", "/censored"),
+        UNCENSORED("Uncensored", "uncensored", "/uncensored"),
+        REDUCING_MOSAIC("Reducing Mosaic", "reducing_mosaic", "/reducing-mosaic"),
+    }
+
+    private class VideoTypeFilter : AnimeFilter.Select<String>("Video type", VideoType.entries.map { it.label }.toTypedArray()) {
+        val selected: VideoType get() = VideoType.entries[state]
+    }
+
+    private class Category(label: String, val id: String) : AnimeFilter.CheckBox(label)
+
+    private class CategoryFilter : AnimeFilter.Group<Category>(
+        "Categories",
+        listOf(
+            Category("Big Tits", "3"),
+            Category("Beautiful Girl", "26"),
+            Category("Married Woman", "23"),
+            Category("Amateur", "34"),
+            Category("Mature Woman", "226"),
+            Category("School Girls", "30"),
+            Category("Drama", "24"),
+            Category("Affair", "4"),
+            Category("Office Lady", "29"),
+            Category("Female Student", "31"),
+            Category("Cosplay", "225"),
+            Category("Female Teacher", "21"),
+            Category("Chinese AV", "230"),
+            Category("BBW", "25"),
+            Category("Nurse", "32"),
+            Category("Milf", "22"),
+            Category("Female Boss", "229"),
+            Category("Sister-in-law", "28"),
+            Category("Female Investigator", "231"),
+            Category("Hypnosis", "27"),
+            Category("Housekeeper", "33"),
+        ),
     )
 
     private companion object {
