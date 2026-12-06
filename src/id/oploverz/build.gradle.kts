@@ -6,13 +6,13 @@ plugins {
 
 yuzono {
     name = "Oploverz"
-    versionCode = 30
+    versionCode = 31
     contentWarning = ContentWarning.SAFE
     libVersion = "16"
 
     source {
         lang = "id"
-        baseUrl = "https://oploverz.site"
+        baseUrl = "https://oploverz.xin"
     }
 }
 
