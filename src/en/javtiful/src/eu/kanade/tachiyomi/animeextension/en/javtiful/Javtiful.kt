@@ -10,10 +10,15 @@ import eu.kanade.tachiyomi.animesource.model.Video
 import eu.kanade.tachiyomi.util.asJsoup
 import keiyoushi.annotation.Source
 import keiyoushi.network.get
+import keiyoushi.network.post
 import keiyoushi.source.AniSource
 import keiyoushi.source.model.SAnimeUpdate
-import keiyoushi.utils.tryParse
+import keiyoushi.utils.parseAs
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
+import okhttp3.CacheControl
+import okhttp3.FormBody
+import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.jsoup.nodes.Document
@@ -87,10 +92,10 @@ abstract class Javtiful : AniSource() {
     }
 
     override suspend fun fetchHosterList(episode: SEpisode): List<Hoster> {
-        val document = client.get(getEpisodeUrl(episode)).use { it.asJsoup() }
+        val document = client.get(getEpisodeUrl(episode), cacheControl = CacheControl.FORCE_NETWORK).use { it.asJsoup() }
         val pageUrl = document.location().toHttpUrl()
         val playbackHeaders = headers.newBuilder().set("Referer", pageUrl.toString()).build()
-        val sources = playerSources(document) + document.select("video[src], video source[src]").map {
+        val sources = playbackSources(document, pageUrl).ifEmpty { playerSources(document) } + document.select("video[src], video source[src]").map {
             PlayerSource(it.attr("src"), it.attr("size").toIntOrNull())
         }
         return sources.mapNotNull { source ->
@@ -107,11 +112,47 @@ abstract class Javtiful : AniSource() {
         }.distinctBy { it.videoUrl }.toHosterList()
     }
 
-    private fun playerSources(document: Document): List<PlayerSource> = document
-        .selectFirst("script#frontWatchConfig")
-        ?.data()
-        ?.tryParse<PlayerConfig>()
-        ?.playerSources.orEmpty()
+    private suspend fun playbackSources(document: Document, pageUrl: HttpUrl): List<PlayerSource> {
+        val rawConfig = document.selectFirst("script#watch-config")?.data() ?: return emptyList()
+        val playback = rawConfig.parseAs<WatchConfig>().playback ?: return emptyList()
+        val endpoint = pageUrl.resolve(playback.endpoint)
+            ?.takeIf { it.scheme == pageUrl.scheme && it.host == pageUrl.host && it.port == pageUrl.port }
+            ?: return emptyList()
+        val requestHeaders = headers.newBuilder()
+            .set("Accept", "application/json")
+            .set("Origin", pageUrl.newBuilder().encodedPath("/").query(null).fragment(null).build().toString().removeSuffix("/"))
+            .set("Referer", pageUrl.toString())
+            .set("X-Requested-With", "XMLHttpRequest")
+            .build()
+        val body = FormBody.Builder().apply {
+            if (playback.ticket.isNotEmpty()) add("ticket", playback.ticket)
+        }.build()
+        val result = client.post(endpoint, requestHeaders, body).parseAs<PlaybackResponse>()
+        check(result.success) { result.message.ifBlank { "Javtiful could not load this video" } }
+        return result.sources
+    }
+
+    @Serializable
+    private class WatchConfig(val playback: PlaybackRequest? = null)
+
+    @Serializable
+    private class PlaybackRequest(val endpoint: String, val ticket: String = "")
+
+    @Serializable
+    private class PlaybackResponse(
+        val success: Boolean = false,
+        val sources: List<PlayerSource> = emptyList(),
+        val message: String = "",
+    )
+
+    private fun playerSources(document: Document): List<PlayerSource> {
+        val config = document.selectFirst("script#frontWatchConfig")?.data() ?: return emptyList()
+        return try {
+            config.parseAs<PlayerConfig>().playerSources
+        } catch (_: SerializationException) {
+            emptyList()
+        }
+    }
 
     @Serializable
     private class PlayerConfig(val playerSources: List<PlayerSource> = emptyList())
