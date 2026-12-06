@@ -18,6 +18,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import okhttp3.CacheControl
 import okhttp3.FormBody
+import okhttp3.Headers
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -94,8 +95,11 @@ abstract class Javtiful : AniSource() {
     override suspend fun fetchHosterList(episode: SEpisode): List<Hoster> {
         val document = client.get(getEpisodeUrl(episode), cacheControl = CacheControl.FORCE_NETWORK).use { it.asJsoup() }
         val pageUrl = document.location().toHttpUrl()
-        val playbackHeaders = headers.newBuilder().set("Referer", pageUrl.toString()).build()
-        val sources = playbackSources(document, pageUrl).ifEmpty { playerSources(document) } + document.select("video[src], video source[src]").map {
+        val playbackHeaders = headers.newBuilder()
+            .set("Origin", pageUrl.resolve("/")!!.toString().removeSuffix("/"))
+            .set("Referer", pageUrl.toString())
+            .build()
+        val sources = playbackSources(document, pageUrl, playbackHeaders).ifEmpty { playerSources(document) } + document.select("video[src], video source[src]").map {
             PlayerSource(it.attr("src"), it.attr("size").toIntOrNull())
         }
         return sources.mapNotNull { source ->
@@ -112,37 +116,63 @@ abstract class Javtiful : AniSource() {
         }.distinctBy { it.videoUrl }.toHosterList()
     }
 
-    private suspend fun playbackSources(document: Document, pageUrl: HttpUrl): List<PlayerSource> {
+    private suspend fun playbackSources(
+        document: Document,
+        pageUrl: HttpUrl,
+        playbackHeaders: Headers,
+    ): List<PlayerSource> {
         val rawConfig = document.selectFirst("script#watch-config")?.data() ?: return emptyList()
         val playback = rawConfig.parseAs<WatchConfig>().playback ?: return emptyList()
         val endpoint = pageUrl.resolve(playback.endpoint)
             ?.takeIf { it.scheme == pageUrl.scheme && it.host == pageUrl.host && it.port == pageUrl.port }
             ?: return emptyList()
-        val requestHeaders = headers.newBuilder()
+        val requestHeaders = playbackHeaders.newBuilder()
             .set("Accept", "application/json")
-            .set("Origin", pageUrl.newBuilder().encodedPath("/").query(null).fragment(null).build().toString().removeSuffix("/"))
-            .set("Referer", pageUrl.toString())
             .set("X-Requested-With", "XMLHttpRequest")
             .build()
-        val body = FormBody.Builder().apply {
-            if (playback.ticket.isNotEmpty()) add("ticket", playback.ticket)
-        }.build()
-        val result = client.post(endpoint, requestHeaders, body).parseAs<PlaybackResponse>()
+        val result = client.post(endpoint, requestHeaders, playback.form()).parseAs<PlaybackResponse>()
         check(result.success) { result.message.ifBlank { "Javtiful could not load this video" } }
-        return result.sources
+
+        val probeHeaders = playbackHeaders.newBuilder().set("Range", "bytes=0-0").build()
+        return result.sources.map { source ->
+            val retryOrigin = source.retryCdnOrigin.toHttpUrlOrNull()
+            val url = pageUrl.resolve(source.src)
+            val token = url?.takeIf { it.host == pageUrl.host }?.encodedPath
+                ?.let { MEDIA_TOKEN.matchEntire(it)?.groupValues?.get(1) }
+            if (url == null || source.wafAliasRetry.isBlank() || retryOrigin == null || retryOrigin.scheme != "https" || token == null) {
+                return@map source
+            }
+            val status = client.get(url, probeHeaders, CacheControl.FORCE_NETWORK, ensureSuccess = false).use { it.code }
+            if (status != 403) return@map source
+
+            val retry = client.post(endpoint, requestHeaders, playback.form(token), ensureSuccess = false).use {
+                if (it.isSuccessful) it.parseAs<PlaybackResponse>() else null
+            }
+            val replacement = retry?.retrySrc?.toHttpUrlOrNull()?.takeIf {
+                retry.success && it.scheme == retryOrigin.scheme && it.host == retryOrigin.host &&
+                    it.port == retryOrigin.port && it.encodedPath.startsWith("/v/")
+            } ?: return@map source
+            source.copy(src = replacement.toString())
+        }
     }
 
     @Serializable
     private class WatchConfig(val playback: PlaybackRequest? = null)
 
     @Serializable
-    private class PlaybackRequest(val endpoint: String, val ticket: String = "")
+    private class PlaybackRequest(val endpoint: String, val ticket: String = "") {
+        fun form(failedMedia: String? = null): FormBody = FormBody.Builder().apply {
+            if (ticket.isNotEmpty()) add("ticket", ticket)
+            failedMedia?.let { add("failedMedia", it) }
+        }.build()
+    }
 
     @Serializable
     private class PlaybackResponse(
         val success: Boolean = false,
         val sources: List<PlayerSource> = emptyList(),
         val message: String = "",
+        val retrySrc: String = "",
     )
 
     private fun playerSources(document: Document): List<PlayerSource> {
@@ -158,5 +188,14 @@ abstract class Javtiful : AniSource() {
     private class PlayerConfig(val playerSources: List<PlayerSource> = emptyList())
 
     @Serializable
-    private class PlayerSource(val src: String = "", val size: Int? = null)
+    private data class PlayerSource(
+        val src: String = "",
+        val size: Int? = null,
+        val wafAliasRetry: String = "",
+        val retryCdnOrigin: String = "",
+    )
+
+    private companion object {
+        val MEDIA_TOKEN = Regex("/playback/token=([0-9a-f]+)")
+    }
 }
