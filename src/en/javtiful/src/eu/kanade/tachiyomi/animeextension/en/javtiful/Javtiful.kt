@@ -27,16 +27,16 @@ import org.jsoup.nodes.Document
 
 @Source
 abstract class Javtiful : AniSource() {
-    private val isArtistDirectory get() = name == "Javtiful (Artists)"
+    override val supportsLatest = true
 
-    override val supportsLatest get() = !isArtistDirectory
-
-    override suspend fun getPopularAnime(page: Int): AnimesPage =
-        if (isArtistDirectory) fetchArtists(page, "", ArtistSort.POPULAR) else fetchListing("/videos", page, "sort" to "most_viewed")
+    override suspend fun getPopularAnime(page: Int): AnimesPage = fetchListing("/videos", page, "sort" to "most_viewed")
 
     override suspend fun getLatestUpdates(page: Int): AnimesPage = fetchListing("/videos", page)
 
-    override fun getFilterList(): AnimeFilterList = if (isArtistDirectory) AnimeFilterList(ArtistSortFilter()) else AnimeFilterList(
+    override fun getFilterList(): AnimeFilterList = AnimeFilterList(
+        BrowseFilter(),
+        ArtistSortFilter(),
+        AnimeFilter.Header("Video filters"),
         SortFilter(),
         VideoTypeFilter(),
         AnimeFilter.Header("Enter a search term to filter by category."),
@@ -44,7 +44,7 @@ abstract class Javtiful : AniSource() {
     )
 
     override suspend fun getSearchAnime(page: Int, query: String, filters: AnimeFilterList): AnimesPage {
-        if (isArtistDirectory) {
+        if (filters.filterIsInstance<BrowseFilter>().firstOrNull()?.showsArtists == true) {
             val sort = filters.filterIsInstance<ArtistSortFilter>().firstOrNull()?.selected ?: ArtistSort.POPULAR
             return fetchArtists(page, query.trim(), sort)
         }
@@ -173,7 +173,9 @@ abstract class Javtiful : AniSource() {
         fetchDetails: Boolean,
         fetchEpisodes: Boolean,
     ): SAnimeUpdate {
-        if (isArtistDirectory) return fetchArtistUpdate(anime, episodes, fetchDetails, fetchEpisodes)
+        if (getAnimeUrl(anime).toHttpUrlOrNull()?.pathSegments?.dropLast(1)?.lastOrNull() == "actress") {
+            return fetchArtistUpdate(anime, episodes, fetchDetails, fetchEpisodes)
+        }
         if (fetchDetails) {
             val document = client.get(getAnimeUrl(anime)).use { it.asJsoup() }
             document.selectFirst("meta[property=og:title]")?.attr("content")?.takeIf(String::isNotBlank)?.let { anime.title = it }
@@ -296,6 +298,10 @@ abstract class Javtiful : AniSource() {
         val wafAliasRetry: String = "",
         val retryCdnOrigin: String = "",
     )
+
+    private class BrowseFilter : AnimeFilter.Select<String>("Browse", arrayOf("Videos", "Artists")) {
+        val showsArtists: Boolean get() = state == 1
+    }
 
     private enum class ArtistSort(val label: String, val value: String?) {
         POPULAR("Most viewed", "popular"),
