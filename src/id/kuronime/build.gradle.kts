@@ -6,13 +6,13 @@ plugins {
 
 yuzono {
     name = "Kuronime"
-    versionCode = 14
+    versionCode = 15
     contentWarning = ContentWarning.SAFE
     libVersion = "14"
 
     source {
         lang = "id"
-        baseUrl = "https://tv1.kuronime.vip"
+        baseUrl = "https://kuronime.sbs"
     }
 }
 
