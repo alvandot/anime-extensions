@@ -1,60 +1,43 @@
 <div align="center">
 
-|                                                                                                                          Install on Anikku                                                                                                                           |                                            Build                                             |                                                                                 Discord                                                                                 |
+|                                                                                                                          Pasang di Anikku                                                                                                                           |                                            Build                                             |                                                                                 Discord                                                                                 |
 |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:--------------------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-| [![Install](https://img.shields.io/badge/Click%20here%20to%20install%20repo-gray?style=flat&labelColor=red)](https://intradeus.github.io/http-protocol-redirector/?r=aniyomi://add-repo?url=https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json) | ![CI](https://github.com/yuzono/anime-extensions/actions/workflows/build_push.yml/badge.svg) | [![Discord](https://img.shields.io/discord/1377136877491982366.svg?label=&labelColor=6A7EC2&color=7389D8&logo=discord&logoColor=FFFFFF)](https://discord.gg/85MZhUX688) |
+| [![Pasang](https://img.shields.io/badge/Pasang%20repositori-gray?style=flat&labelColor=red)](https://intradeus.github.io/http-protocol-redirector/?r=aniyomi://add-repo?url=https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json) | ![CI](https://github.com/yuzono/anime-extensions/actions/workflows/build_push.yml/badge.svg) | [![Discord](https://img.shields.io/discord/1377136877491982366.svg?label=&labelColor=6A7EC2&color=7389D8&logo=discord&logoColor=FFFFFF)](https://discord.gg/85MZhUX688) |
 
-![Visitor Count](https://count.getloli.com/get/@yuzono?theme=capoo-2)
+![Jumlah pengunjung](https://count.getloli.com/get/@yuzono?theme=capoo-2)
 </div>
 
-# ![app icon](./.github/readme-images/app-icon.png) Anikku/Animiru Extensions
-Anikku/Animiru is a free and open source anime player for Android 8.0 and above.
+# ![Ikon aplikasi](./.github/readme-images/app-icon.png) Ekstensi Anikku dan Animiru
 
-This repository contains the available extension catalogues for the [Anikku](https://github.com/komikku-app/anikku) or [Animiru](https://github.com/animiruorg/animiru) forks.
+Repositori ini menyediakan katalog ekstensi untuk [Anikku](https://github.com/komikku-app/anikku) dan [Animiru](https://github.com/animiruorg/animiru). Keduanya merupakan aplikasi pemutar anime gratis dan bersumber terbuka untuk Android 8.0 ke atas.
 
-## Recommended apps
+## Menambahkan repositori ekstensi
 
-### [Anikku](https://github.com/komikku-app/anikku)
+Jika baru pertama kali memasang ekstensi, baca [panduan memulai Yūzōnō](https://yuzono.github.io/docs/guides/getting-started#adding-the-extension-repo).
 
-### [Animiru](https://github.com/animiruorg/animiru)
+Buka [halaman pemasangan Yūzōnō](https://yuzono.github.io/add-repo-ani) untuk menambahkan repositori, atau salin URL berikut dan tempelkan di pengaturan repositori ekstensi pada aplikasi.
 
-## How to add the repo
-
-**If you are new to repository/extensions, please read the [Yūzōnō Getting Started guide](https://yuzono.github.io/docs/guides/getting-started#adding-the-extension-repo) first.**
-
-* You can add our repo by visiting the [Yūzōnō Website](https://yuzono.github.io/add-repo-ani)
-* Otherwise, copy & paste the following URL:
-
-```html
+```text
 https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json
 ```
 
-### Manual downloads
+### Mengunduh APK secara manual
 
-If you prefer to directly download the APK files, they are available via [website](https://yuzono.github.io/extensions-aniyomi/) or directly in this GitHub repository in the [`repo` branch](https://github.com/yuzono/anime-repo/tree/repo/apk).
+Jika ingin memasang ekstensi satu per satu, unduh berkas APK dari [katalog ekstensi](https://yuzono.github.io/extensions-aniyomi/) atau [folder `apk` pada cabang `repo`](https://github.com/yuzono/anime-repo/tree/repo/apk).
 
-## Requests
+## Mengusulkan sumber atau melaporkan masalah
 
-To request a new source or bug fix, [create an issue](https://github.com/yuzono/aniyomi-extensions/issues/new/choose).
+[Buat issue](https://github.com/yuzono/aniyomi-extensions/issues/new/choose) untuk mengusulkan sumber anime baru atau melaporkan ekstensi yang bermasalah. Proyek ini dikelola oleh sukarelawan, sehingga waktu pengerjaan bergantung pada ketersediaan kontributor. Beberapa sumber mungkin sulit dibuatkan ekstensi atau terlalu sulit dipelihara.
 
-Please note that creating an issue does not mean that the source will be added or fixed in a timely
-fashion, because the work is volunteer-based. Some sources may also be impossible to do or prohibitively
-difficult to maintain.
+## Berkontribusi
 
-If you would like to see a request fulfilled and have the necessary skills to do so, consider contributing!
-Issues are up-for-grabs for any developer if there is no assigned user already.
+Lihat [daftar issue](https://github.com/yuzono/anime-extensions/issues) untuk mencari permintaan sumber atau laporan bug yang ingin kamu tangani. Jika sebuah issue belum memiliki penanggung jawab, kamu bisa mulai mengerjakannya.
 
-## Contributing
+Baca [panduan kontribusi](./CONTRIBUTING.md) untuk menyiapkan lingkungan pengembangan, membuat dan menguji ekstensi, serta mengirim pull request. Lihat juga [kode etik proyek](./CODE_OF_CONDUCT.md).
 
-Contributions are welcome!
+## Lisensi
 
-Check out the repo's [issue backlog](https://github.com/yuzono/anime-extensions/issues) for source requests and bug reports.
-
-To get started with development, see [CONTRIBUTING.md](./CONTRIBUTING.md).
-
-It might also be good to read our [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
-
-## License
+Kode proyek menggunakan Lisensi Apache 2.0.
 
     Copyright 2015 Javier Tomás
 
@@ -70,11 +53,6 @@ It might also be good to read our [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
     See the License for the specific language governing permissions and
     limitations under the License.
 
-## Disclaimer
+## Dukungan dan afiliasi
 
-This project does not have any affiliation with the content providers available.
-
-This project is not affiliated with Anikku/Animiru. Don't ask for help about these extensions at the
-official support means of Anikku/Animiru. All credits to the codebase goes to the original contributors.
-
-The developer of this application does not have any affiliation with the content providers available.
+Proyek ini berdiri sendiri dan tidak berafiliasi dengan Anikku, Animiru, maupun penyedia konten yang tercantum dalam katalog. Untuk masalah terkait ekstensi, gunakan [daftar issue](https://github.com/yuzono/anime-extensions/issues) atau [Discord proyek](https://discord.gg/85MZhUX688). Penghargaan atas kode sumber diberikan kepada para kontributor asli.
