@@ -2,7 +2,7 @@
 
 |                                                                                                                          Pasang di Anikku                                                                                                                           |                                            Build                                             |                                                                                 Discord                                                                                 |
 |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:--------------------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-| [![Pasang](https://img.shields.io/badge/Pasang%20repositori-gray?style=flat&labelColor=red)](https://intradeus.github.io/http-protocol-redirector/?r=aniyomi://add-repo?url=https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json) | ![CI](https://github.com/yuzono/anime-extensions/actions/workflows/build_push.yml/badge.svg) | [![Discord](https://img.shields.io/discord/1377136877491982366.svg?label=&labelColor=6A7EC2&color=7389D8&logo=discord&logoColor=FFFFFF)](https://discord.gg/85MZhUX688) |
+| [![Pasang](https://img.shields.io/badge/Pasang%20repositori-gray?style=flat&labelColor=red)](https://intradeus.github.io/http-protocol-redirector/?r=anikku://add-repo?url=https://raw.githubusercontent.com/alvandot/anime-extensions/repo/index.min.json) | ![CI](https://github.com/yuzono/anime-extensions/actions/workflows/build_push.yml/badge.svg) | [![Discord](https://img.shields.io/discord/1377136877491982366.svg?label=&labelColor=6A7EC2&color=7389D8&logo=discord&logoColor=FFFFFF)](https://discord.gg/85MZhUX688) |
 
 ![Jumlah pengunjung](https://count.getloli.com/get/@yuzono?theme=capoo-2)
 </div>
@@ -15,15 +15,15 @@ Repositori ini menyediakan katalog ekstensi untuk [Anikku](https://github.com/ko
 
 Jika baru pertama kali memasang ekstensi, baca [panduan memulai Yūzōnō](https://yuzono.github.io/docs/guides/getting-started#adding-the-extension-repo).
 
-Buka [halaman pemasangan Yūzōnō](https://yuzono.github.io/add-repo-ani) untuk menambahkan repositori, atau salin URL berikut dan tempelkan di pengaturan repositori ekstensi pada aplikasi.
+Gunakan tombol pemasangan di atas, atau salin URL berikut dan tempelkan di pengaturan repositori ekstensi pada aplikasi. Katalog ini berisi 9 ekstensi bahasa Indonesia dan 32 ekstensi lintas bahasa. APK menggunakan tanda tangan asli Yūzōnō.
 
 ```text
-https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json
+https://raw.githubusercontent.com/alvandot/anime-extensions/repo/index.min.json
 ```
 
 ### Mengunduh APK secara manual
 
-Jika ingin memasang ekstensi satu per satu, unduh berkas APK dari [katalog ekstensi](https://yuzono.github.io/extensions-aniyomi/) atau [folder `apk` pada cabang `repo`](https://github.com/yuzono/anime-repo/tree/repo/apk).
+Jika ingin memasang ekstensi satu per satu, unduh berkas APK dari [folder `apk` pada cabang `repo`](https://github.com/alvandot/anime-extensions/tree/repo/apk).
 
 ## Mengusulkan sumber atau melaporkan masalah
 
