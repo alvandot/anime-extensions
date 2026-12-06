@@ -1,0 +1,1156 @@
+{
+  "name": "Alvandot Anime Extensions",
+  "badgeLabel": "Alvandot",
+  "signingKey": "cbec121aa82ebb02aaa73806992e0368a97d47b5451ed6524816d03084c45905",
+  "contact": {
+    "website": "https://github.com/alvandot/anime-extensions"
+  },
+  "extensionList": {
+    "extensions": [
+      {
+        "name": "AnimeOnsen",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.animeonsen",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.animeonsen-v16.12.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.animeonsen.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "12",
+        "versionName": "16.12",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "8542735178285060053",
+            "name": "AnimeOnsen",
+            "language": "all",
+            "homeUrl": "https://www.animeonsen.xyz"
+          }
+        ]
+      },
+      {
+        "name": "AnimeWorld India",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.animeworldindia",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.animeworldindia-v14.25.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.animeworldindia.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "25",
+        "versionName": "14.25",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "2012957501886720048",
+            "name": "AnimeWorld India",
+            "language": "all",
+            "homeUrl": "https://anime-world.co"
+          },
+          {
+            "id": "1553651966725515829",
+            "name": "AnimeWorld India",
+            "language": "bn",
+            "homeUrl": "https://anime-world.co"
+          },
+          {
+            "id": "8052146309028882026",
+            "name": "AnimeWorld India",
+            "language": "en",
+            "homeUrl": "https://anime-world.co"
+          },
+          {
+            "id": "7823261278652377392",
+            "name": "AnimeWorld India",
+            "language": "hi",
+            "homeUrl": "https://anime-world.co"
+          },
+          {
+            "id": "2355355781711866618",
+            "name": "AnimeWorld India",
+            "language": "ja",
+            "homeUrl": "https://anime-world.co"
+          },
+          {
+            "id": "2763344039098801472",
+            "name": "AnimeWorld India",
+            "language": "ml",
+            "homeUrl": "https://anime-world.co"
+          },
+          {
+            "id": "7406666490782122257",
+            "name": "AnimeWorld India",
+            "language": "mr",
+            "homeUrl": "https://anime-world.co"
+          },
+          {
+            "id": "9003594241787941843",
+            "name": "AnimeWorld India",
+            "language": "ta",
+            "homeUrl": "https://anime-world.co"
+          },
+          {
+            "id": "8757775099454174589",
+            "name": "AnimeWorld India",
+            "language": "te",
+            "homeUrl": "https://anime-world.co"
+          }
+        ]
+      },
+      {
+        "name": "AnimeXin",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.animexin",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.animexin-v14.33.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.animexin.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "33",
+        "versionName": "14.33",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "4620219025406449669",
+            "name": "AnimeXin",
+            "language": "all",
+            "homeUrl": "https://animexin.dev"
+          }
+        ]
+      },
+      {
+        "name": "AniZone",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.anizone",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.anizone-v16.16.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.anizone.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "16",
+        "versionName": "16.16",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "954848840440936266",
+            "name": "AniZone",
+            "language": "all",
+            "homeUrl": "https://anizone.to"
+          }
+        ]
+      },
+      {
+        "name": "ChineseAnime",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.chineseanime",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.chineseanime-v14.37.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.chineseanime.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "37",
+        "versionName": "14.37",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "8639880285552928628",
+            "name": "ChineseAnime",
+            "language": "all",
+            "homeUrl": "https://www.chineseanime.in"
+          }
+        ]
+      },
+      {
+        "name": "Debrid Index",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.debridindex",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.debridindex-v14.3.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.debridindex.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "3",
+        "versionName": "14.3",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "824133852049869443",
+            "name": "Debrid Index",
+            "language": "all",
+            "homeUrl": "https://torrentio.strem.fun"
+          }
+        ]
+      },
+      {
+        "name": "Google Drive",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.googledrive",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.googledrive-v14.19.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.googledrive.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "19",
+        "versionName": "14.19",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "4222017068256633289",
+            "name": "Google Drive",
+            "language": "all",
+            "homeUrl": "https://drive.google.com"
+          }
+        ]
+      },
+      {
+        "name": "GoogleDriveIndex",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.googledriveindex",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.googledriveindex-v14.8.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.googledriveindex.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "8",
+        "versionName": "14.8",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "7558489246571085102",
+            "name": "GoogleDriveIndex",
+            "language": "all"
+          }
+        ]
+      },
+      {
+        "name": "Hentai Torrent (Torrent)",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.hentaitorrent",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.hentaitorrent-v14.6.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.hentaitorrent.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "6",
+        "versionName": "14.6",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "isTorrent": true,
+        "sources": [
+          {
+            "id": "5093529078954574163",
+            "name": "Hentai Torrent (Torrent)",
+            "language": "all",
+            "homeUrl": "https://www.hentaitorrents.com"
+          }
+        ]
+      },
+      {
+        "name": "Jable",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.jable",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.jable-v14.3.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.jable.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "3",
+        "versionName": "14.3",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "4927468808524123411",
+            "name": "Jable",
+            "language": "zh",
+            "homeUrl": "https://jable.tv"
+          },
+          {
+            "id": "889668913079212135",
+            "name": "Jable",
+            "language": "en",
+            "homeUrl": "https://jable.tv"
+          },
+          {
+            "id": "7335707215680841826",
+            "name": "Jable",
+            "language": "ja",
+            "homeUrl": "https://jable.tv"
+          }
+        ]
+      },
+      {
+        "name": "JavGG",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.javgg",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.javgg-v14.23.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.javgg.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "23",
+        "versionName": "14.23",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "3378993382379910095",
+            "name": "JavGG",
+            "language": "all",
+            "homeUrl": "https://javgg.net"
+          }
+        ]
+      },
+      {
+        "name": "Jav Guru",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.javguru",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.javguru-v14.48.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.javguru.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "48",
+        "versionName": "14.48",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "8546813608934181796",
+            "name": "Jav Guru",
+            "language": "all",
+            "homeUrl": "https://jav.guru"
+          }
+        ]
+      },
+      {
+        "name": "Jellyfin",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.jellyfin",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.jellyfin-v16.33.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.jellyfin.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "33",
+        "versionName": "16.33",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "9033626646636195598",
+            "name": "Jellyfin (1)",
+            "language": "all"
+          },
+          {
+            "id": "4904658814710554862",
+            "name": "Jellyfin (2)",
+            "language": "all"
+          },
+          {
+            "id": "7533223929553449342",
+            "name": "Jellyfin (3)",
+            "language": "all"
+          }
+        ]
+      },
+      {
+        "name": "Kartoons",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.kartoons",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.kartoons-v16.3.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.kartoons.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "3",
+        "versionName": "16.3",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "8038306726265589667",
+            "name": "Kartoons",
+            "language": "all",
+            "homeUrl": "https://kartoons.to",
+            "mirrorUrls": [
+              "https://kartoons.to",
+              "https://kartoons.me"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "LMAnime",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.lmanime",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.lmanime-v14.31.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.lmanime.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "31",
+        "versionName": "14.31",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "7296222662412524790",
+            "name": "LMAnime",
+            "language": "all",
+            "homeUrl": "https://lmanime.com"
+          }
+        ]
+      },
+      {
+        "name": "MissAV",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.missav",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.missav-v14.34.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.missav.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "34",
+        "versionName": "14.34",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "168969881246615628",
+            "name": "MissAV",
+            "language": "all",
+            "homeUrl": "https://missav.live",
+            "mirrorUrls": [
+              "https://missav.live",
+              "https://missav.ai",
+              "https://missav.ws"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Movy",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.movy",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.movy-v16.5.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.movy.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "5",
+        "versionName": "16.5",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "sources": [
+          {
+            "id": "8881276529694565186",
+            "name": "Movy",
+            "language": "all",
+            "homeUrl": "https://www.movy.sx"
+          }
+        ]
+      },
+      {
+        "name": "MyReadingManga",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.myreadingmanga-v14.3.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.myreadingmanga.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "3",
+        "versionName": "14.3",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "4864082317433034574",
+            "name": "MyReadingManga",
+            "language": "ar",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "8842237058298566885",
+            "name": "MyReadingManga",
+            "language": "id",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "2574695051338042046",
+            "name": "MyReadingManga",
+            "language": "bg",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "8791956266162443131",
+            "name": "MyReadingManga",
+            "language": "zh-hk",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "8339625080404115366",
+            "name": "MyReadingManga",
+            "language": "zh",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "5845608986362292519",
+            "name": "MyReadingManga",
+            "language": "zh-tw",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "7131955720858058783",
+            "name": "MyReadingManga",
+            "language": "cs",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "5371514224509665564",
+            "name": "MyReadingManga",
+            "language": "da",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "6318378620301107421",
+            "name": "MyReadingManga",
+            "language": "en",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "3226915867864141356",
+            "name": "MyReadingManga",
+            "language": "fil",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "849421505944509897",
+            "name": "MyReadingManga",
+            "language": "fi",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "4376917703158179535",
+            "name": "MyReadingManga",
+            "language": "nl",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "437664019446265570",
+            "name": "MyReadingManga",
+            "language": "fr",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "2084769296792806394",
+            "name": "MyReadingManga",
+            "language": "de",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "8822988174773173078",
+            "name": "MyReadingManga",
+            "language": "el",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "5231220639630323919",
+            "name": "MyReadingManga",
+            "language": "he",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "8926928666838596626",
+            "name": "MyReadingManga",
+            "language": "hi",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "8708782130191102760",
+            "name": "MyReadingManga",
+            "language": "hu",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "3371822795753272045",
+            "name": "MyReadingManga",
+            "language": "it",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "7616097631685192755",
+            "name": "MyReadingManga",
+            "language": "ja",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "8341594492961776810",
+            "name": "MyReadingManga",
+            "language": "ko",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "1723826339924620549",
+            "name": "MyReadingManga",
+            "language": "ms",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "8445980320294828568",
+            "name": "MyReadingManga",
+            "language": "no",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "2019706989618234044",
+            "name": "MyReadingManga",
+            "language": "pl",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "7097816699537539700",
+            "name": "MyReadingManga",
+            "language": "pt-BR",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "1896532101387970682",
+            "name": "MyReadingManga",
+            "language": "ro",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "4213491422253699699",
+            "name": "MyReadingManga",
+            "language": "ru",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "3547244847403070407",
+            "name": "MyReadingManga",
+            "language": "es",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "4833177807047559630",
+            "name": "MyReadingManga",
+            "language": "sv",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "1912103614802930406",
+            "name": "MyReadingManga",
+            "language": "th",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "164535712016830416",
+            "name": "MyReadingManga",
+            "language": "tr",
+            "homeUrl": "https://myreadingmanga.info"
+          },
+          {
+            "id": "4129272632455883902",
+            "name": "MyReadingManga",
+            "language": "vi",
+            "homeUrl": "https://myreadingmanga.info"
+          }
+        ]
+      },
+      {
+        "name": "Newgrounds",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.newgrounds",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.newgrounds-v14.3.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.newgrounds.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "3",
+        "versionName": "14.3",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "sources": [
+          {
+            "id": "1105406593306973475",
+            "name": "Newgrounds",
+            "language": "all",
+            "homeUrl": "https://www.newgrounds.com"
+          }
+        ]
+      },
+      {
+        "name": "Nyaa (Torrent)",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.nyaatorrent",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.nyaatorrent-v14.7.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.nyaatorrent.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "7",
+        "versionName": "14.7",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "isTorrent": true,
+        "sources": [
+          {
+            "id": "5310001068353260432",
+            "name": "Nyaa (Torrent)",
+            "language": "all",
+            "homeUrl": "https://nyaa.si"
+          },
+          {
+            "id": "9136480360798112194",
+            "name": "Nyaa Sukebein (Torrent)",
+            "language": "all",
+            "homeUrl": "https://sukebei.nyaa.si"
+          }
+        ]
+      },
+      {
+        "name": "PTorrent (Torrent)",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.ptorrent",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.ptorrent-v14.6.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.ptorrent.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "6",
+        "versionName": "14.6",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "isTorrent": true,
+        "sources": [
+          {
+            "id": "2514899426758091629",
+            "name": "PTorrent (Torrent)",
+            "language": "all",
+            "homeUrl": "https://www.ptorrents.com"
+          }
+        ]
+      },
+      {
+        "name": "RouVideo",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.rouvideo",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.rouvideo-v14.16.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.rouvideo.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "16",
+        "versionName": "14.16",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "7323052797979930552",
+            "name": "肉視頻",
+            "language": "all",
+            "homeUrl": "https://rou.video/home"
+          },
+          {
+            "id": "6055459097979921364",
+            "name": "肉視頻",
+            "language": "zh",
+            "homeUrl": "https://rou.video/home"
+          },
+          {
+            "id": "1757861758959207324",
+            "name": "肉視頻",
+            "language": "en",
+            "homeUrl": "https://rou.video/home"
+          },
+          {
+            "id": "8210438569455151012",
+            "name": "肉視頻",
+            "language": "vi",
+            "homeUrl": "https://rou.video/home"
+          }
+        ]
+      },
+      {
+        "name": "StreamingCommunity",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.streamingcommunity",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.streamingcommunity-v14.25.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.streamingcommunity.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "25",
+        "versionName": "14.25",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "665657603807796138",
+            "name": "StreamingUnity (Movie)",
+            "language": "en",
+            "homeUrl": "https://streamingunity.fun"
+          },
+          {
+            "id": "502708102217708509",
+            "name": "StreamingUnity (Movie)",
+            "language": "it",
+            "homeUrl": "https://streamingunity.fun"
+          },
+          {
+            "id": "349088835984594821",
+            "name": "StreamingUnity (Tv)",
+            "language": "en",
+            "homeUrl": "https://streamingunity.fun"
+          },
+          {
+            "id": "7246470104959245892",
+            "name": "StreamingUnity (Tv)",
+            "language": "it",
+            "homeUrl": "https://streamingunity.fun"
+          }
+        ]
+      },
+      {
+        "name": "Stremio",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.stremio",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.stremio-v16.14.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.stremio.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "14",
+        "versionName": "16.14",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "isTorrent": true,
+        "sources": [
+          {
+            "id": "8425771932667600381",
+            "name": "Stremio",
+            "language": "all",
+            "homeUrl": "https://app.strem.io/shell-v4.4"
+          }
+        ]
+      },
+      {
+        "name": "Subsplease",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.subsplease",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.subsplease-v14.9.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.subsplease.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "9",
+        "versionName": "14.9",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "isTorrent": true,
+        "sources": [
+          {
+            "id": "8766955949256845198",
+            "name": "Subsplease",
+            "language": "all",
+            "homeUrl": "https://subsplease.org"
+          }
+        ]
+      },
+      {
+        "name": "SupJav",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.supjav",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.supjav-v14.32.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.supjav.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "32",
+        "versionName": "14.32",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "4473019365642465410",
+            "name": "SupJav",
+            "language": "en",
+            "homeUrl": "https://supjav.com"
+          },
+          {
+            "id": "3152122063691493374",
+            "name": "SupJav",
+            "language": "ja",
+            "homeUrl": "https://supjav.com"
+          },
+          {
+            "id": "2689098384082963484",
+            "name": "SupJav",
+            "language": "zh",
+            "homeUrl": "https://supjav.com"
+          }
+        ]
+      },
+      {
+        "name": "Torbox",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.torbox",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.torbox-v14.2.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.torbox.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "2",
+        "versionName": "14.2",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "8698648801670924388",
+            "name": "Torbox",
+            "language": "all",
+            "homeUrl": "https://api.torbox.app"
+          }
+        ]
+      },
+      {
+        "name": "Torrentio (Torrent / Debrid)",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.torrentio",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.torrentio-v16.14.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.torrentio.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "14",
+        "versionName": "16.14",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "isTorrent": true,
+        "sources": [
+          {
+            "id": "3688044905832724625",
+            "name": "Torrentio (Torrent / Debrid)",
+            "language": "all",
+            "homeUrl": "https://torrentio.strem.fun"
+          }
+        ]
+      },
+      {
+        "name": "Torrentio Anime (Torrent / Debrid)",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.torrentioanime",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.torrentioanime-v16.26.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.torrentioanime.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "26",
+        "versionName": "16.26",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "isTorrent": true,
+        "sources": [
+          {
+            "id": "7490206640756700883",
+            "name": "Torrentio Anime (Torrent / Debrid)",
+            "language": "all",
+            "homeUrl": "https://torrentio.strem.fun"
+          }
+        ]
+      },
+      {
+        "name": "Xnxx",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.xnxx",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.xnxx-v14.4.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.xnxx.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "4",
+        "versionName": "14.4",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "1853973586604481267",
+            "name": "Xnxx",
+            "language": "all",
+            "homeUrl": "https://www.xnxx.com"
+          }
+        ]
+      },
+      {
+        "name": "Xvideos",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.xvideos",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.xvideos-v14.4.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.xvideos.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "4",
+        "versionName": "14.4",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "8016727706963226859",
+            "name": "Xvideos",
+            "language": "all",
+            "homeUrl": "https://www.xvideos.com"
+          }
+        ]
+      },
+      {
+        "name": "YFantasy",
+        "packageName": "eu.kanade.tachiyomi.animeextension.all.yfantasy",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.yfantasy-v16.4.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.yfantasy.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "4",
+        "versionName": "16.4",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "2211136411127706662",
+            "name": "YFantasy",
+            "language": "all",
+            "homeUrl": "https://yfantasy.me"
+          }
+        ]
+      },
+      {
+        "name": "AnimeIndo",
+        "packageName": "eu.kanade.tachiyomi.animeextension.id.animeindo",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.animeindo-v14.33.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.animeindo.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "33",
+        "versionName": "14.33",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "2019695674801188380",
+            "name": "AnimeIndo",
+            "language": "id",
+            "homeUrl": "https://animeindo.skin"
+          }
+        ]
+      },
+      {
+        "name": "Kuramanime",
+        "packageName": "eu.kanade.tachiyomi.animeextension.id.kuramanime",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.kuramanime-v14.26.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.kuramanime.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "26",
+        "versionName": "14.26",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "4677878836897500878",
+            "name": "Kuramanime",
+            "language": "id",
+            "homeUrl": "https://v8.kuramanime.tel"
+          }
+        ]
+      },
+      {
+        "name": "Kuronime",
+        "packageName": "eu.kanade.tachiyomi.animeextension.id.kuronime",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.kuronime-v14.14.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.kuronime.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "14",
+        "versionName": "14.14",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "2083695115646974607",
+            "name": "Kuronime",
+            "language": "id",
+            "homeUrl": "https://tv1.kuronime.vip"
+          }
+        ]
+      },
+      {
+        "name": "MiniOppai",
+        "packageName": "eu.kanade.tachiyomi.animeextension.id.minioppai",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.minioppai-v14.20.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.minioppai.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "20",
+        "versionName": "14.20",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "3422641844834047610",
+            "name": "MiniOppai",
+            "language": "id",
+            "homeUrl": "https://minioppai.org"
+          }
+        ]
+      },
+      {
+        "name": "NeoNime",
+        "packageName": "eu.kanade.tachiyomi.animeextension.id.neonime",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.neonime-v14.28.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.neonime.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "28",
+        "versionName": "14.28",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "6698339357657312694",
+            "name": "NeoNime",
+            "language": "id",
+            "homeUrl": "https://neonime.ink"
+          }
+        ]
+      },
+      {
+        "name": "NimeGami",
+        "packageName": "eu.kanade.tachiyomi.animeextension.id.nimegami",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.nimegami-v14.8.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.nimegami.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "8",
+        "versionName": "14.8",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "3947801646056600641",
+            "name": "NimeGami",
+            "language": "id",
+            "homeUrl": "https://nimegami.id"
+          }
+        ]
+      },
+      {
+        "name": "Oploverz",
+        "packageName": "eu.kanade.tachiyomi.animeextension.id.oploverz",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.oploverz-v16.30.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.oploverz.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "30",
+        "versionName": "16.30",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "2573103800968432770",
+            "name": "Oploverz",
+            "language": "id",
+            "homeUrl": "https://oploverz.site"
+          }
+        ]
+      },
+      {
+        "name": "OtakuDesu",
+        "packageName": "eu.kanade.tachiyomi.animeextension.id.otakudesu",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.otakudesu-v14.45.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.otakudesu.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "45",
+        "versionName": "14.45",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "3428487071093013526",
+            "name": "OtakuDesu",
+            "language": "id",
+            "homeUrl": "https://otakudesu.blog"
+          }
+        ]
+      },
+      {
+        "name": "Samehadaku",
+        "packageName": "eu.kanade.tachiyomi.animeextension.id.samehadaku",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.samehadaku-v14.11.apk",
+          "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.samehadaku.png"
+        },
+        "extensionLib": "14",
+        "versionCode": "11",
+        "versionName": "14.11",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "7446063017613536202",
+            "name": "Samehadaku",
+            "language": "id",
+            "homeUrl": "https://v2.samehadaku.how"
+          }
+        ]
+      }
+    ]
+  }
+}
