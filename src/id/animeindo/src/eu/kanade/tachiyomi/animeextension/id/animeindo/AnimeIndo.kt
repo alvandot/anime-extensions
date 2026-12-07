@@ -1,146 +1,135 @@
 package eu.kanade.tachiyomi.animeextension.id.animeindo
 
-import android.util.Log
-import aniyomi.lib.gdriveplayerextractor.GdrivePlayerExtractor
-import aniyomi.lib.mp4uploadextractor.Mp4uploadExtractor
-import aniyomi.lib.okruextractor.OkruExtractor
-import aniyomi.lib.streamtapeextractor.StreamTapeExtractor
-import aniyomi.lib.youruploadextractor.YourUploadExtractor
-import eu.kanade.tachiyomi.animeextension.id.animeindo.AnimeIndoFilters.GenresFilter
-import eu.kanade.tachiyomi.animeextension.id.animeindo.AnimeIndoFilters.OrderFilter
-import eu.kanade.tachiyomi.animeextension.id.animeindo.AnimeIndoFilters.SeasonFilter
-import eu.kanade.tachiyomi.animeextension.id.animeindo.AnimeIndoFilters.StatusFilter
-import eu.kanade.tachiyomi.animeextension.id.animeindo.AnimeIndoFilters.StudioFilter
-import eu.kanade.tachiyomi.animeextension.id.animeindo.AnimeIndoFilters.TypeFilter
-import eu.kanade.tachiyomi.animesource.model.AnimeFilter
 import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
 import eu.kanade.tachiyomi.animesource.model.SAnime
 import eu.kanade.tachiyomi.animesource.model.SEpisode
 import eu.kanade.tachiyomi.animesource.model.Video
 import eu.kanade.tachiyomi.multisrc.animestream.AnimeStream
-import eu.kanade.tachiyomi.multisrc.animestream.AnimeStreamFilters
 import eu.kanade.tachiyomi.network.GET
+import eu.kanade.tachiyomi.network.awaitSuccess
 import keiyoushi.annotation.Source
-import keiyoushi.utils.tryParse
+import keiyoushi.utils.parallelCatchingFlatMapBlocking
+import keiyoushi.utils.useAsJsoup
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
+import okhttp3.Response
+import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 
 @Source
 abstract class AnimeIndo : AnimeStream() {
 
-    // ============================== Filters ============================== (fetch URL)
-    override val animeListUrl = "$baseUrl/browse"
+    override val fetchFilters = false
 
-    // ============================== Popular ===============================
-    override fun popularAnimeRequest(page: Int) = GET("$baseUrl/browse?sort=view&page=$page")
+    override fun popularAnimeRequest(page: Int) = GET("$baseUrl/", headers)
 
-    // =============================== Latest ===============================
-    override fun latestUpdatesRequest(page: Int) = GET("$baseUrl/browse?sort=created_at&page=$page")
+    override fun popularAnimeSelector() = ".nganan table.ztable"
 
-    // =============================== Search ===============================
+    override fun popularAnimeFromElement(element: Element) = animeFromLink(
+        element.selectFirst("td.zvidesc a[href]")!!,
+        element.selectFirst("td.zvithumb img"),
+    )
+
+    override fun popularAnimeNextPageSelector(): String? = null
+
+    override fun latestUpdatesRequest(page: Int) = GET(
+        if (page == 1) "$baseUrl/" else "$baseUrl/page/$page/",
+        headers,
+    )
+
+    override fun latestUpdatesSelector() = ".ngiri a[href]:has(.list-anime)"
+
+    override fun latestUpdatesFromElement(element: Element) = SAnime.create().apply {
+        val slug = element.absUrl("href").toHttpUrl().encodedPath.trim('/')
+            .substringBeforeLast("-episode-")
+        setUrlWithoutDomain("/anime/$slug/")
+        title = element.selectFirst(".list-anime p")!!.text()
+        thumbnail_url = element.selectFirst("img")?.let {
+            it.absUrl("data-original").ifEmpty { it.getImageUrl() }
+        }
+    }
+
+    override fun latestUpdatesNextPageSelector() = ".ngiri .pag a:matchesOwn(^»$)"
+
     override fun searchAnimeRequest(page: Int, query: String, filters: AnimeFilterList): Request {
-        val params = AnimeIndoFilters.getSearchParameters(filters)
-        val multiString = buildString {
-            if (params.genres.isNotEmpty()) append(params.genres + "&")
-            if (params.seasons.isNotEmpty()) append(params.seasons + "&")
-            if (params.studios.isNotEmpty()) append(params.studios + "&")
-        }
+        if (query.isBlank()) return GET("$baseUrl/anime-list/", headers)
 
-        val urlBuilder = baseUrl.toHttpUrl().newBuilder().apply {
-            addPathSegment("browse")
-            addQueryParameter("page", page.toString())
-            if (query.isNotBlank()) addQueryParameter("title", query)
-            if (params.status.isNotBlank()) addQueryParameter("status", params.status)
-            if (params.type.isNotBlank()) addQueryParameter("type", params.type)
-            if (params.order.isNotBlank()) addQueryParameter("order", params.order)
-        }
-        val url = urlBuilder.build().toString().let {
-            if (multiString.isNotBlank()) {
-                "$it&$multiString".removeSuffix("&")
-            } else {
-                it
-            }
-        }
-        return GET(url)
+        val url = baseUrl.toHttpUrl().newBuilder()
+            .addPathSegment("search.php")
+            .addQueryParameter("q", query.trim())
+            .build()
+        return GET(url, headers)
     }
 
-    override fun searchAnimeSelector() = "div.animepost > div > a"
+    override fun searchAnimeSelector() = "table.otable:has(td.videsc a[href]), .anime-list li a[href]"
 
-    override fun searchAnimeFromElement(element: Element) = SAnime.create().apply {
-        setUrlWithoutDomain(element.attr("href"))
-        title = element.selectFirst("div.title")!!.text()
-        thumbnail_url = element.selectFirst("img")!!.getImageUrl()
-    }
-
-    override fun searchAnimeNextPageSelector() = "div.pagination a:has(i#nextpagination)"
-
-    // ============================== Filters ===============================
-    override val filtersSelector = "div.filtersearch tbody > tr:not(:has(td.filter_title:contains(Search))) > td.filter_act"
-
-    override fun getFilterList(): AnimeFilterList = if (AnimeStreamFilters.filterInitialized() && AnimeStreamFilters.filterElements.isNotEmpty()) {
-        AnimeFilterList(
-            OrderFilter(orderFilterText),
-            StatusFilter(statusFilterText),
-            TypeFilter(typeFilterText),
-            AnimeFilter.Separator(),
-            GenresFilter(genresFilterText),
-            SeasonFilter(seasonsFilterText),
-            StudioFilter(studioFilterText),
-        )
+    override fun searchAnimeFromElement(element: Element) = if (element.tagName() == "a") {
+        animeFromLink(element, null)
     } else {
-        AnimeFilterList(AnimeFilter.Header(filtersMissingWarning))
+        animeFromLink(
+            element.selectFirst("td.videsc a[href]")!!,
+            element.selectFirst("td.vithumb img"),
+        )
     }
 
-    // =========================== Anime Details ============================
-    override fun parseStatus(statusString: String?): Int = when (statusString?.trim()?.lowercase()) {
-        "finished airing" -> SAnime.COMPLETED
-        "currently airing" -> SAnime.ONGOING
-        else -> SAnime.UNKNOWN
+    override fun searchAnimeNextPageSelector(): String? = null
+
+    private fun animeFromLink(link: Element, image: Element?) = SAnime.create().apply {
+        setUrlWithoutDomain(link.absUrl("href"))
+        title = link.text()
+        thumbnail_url = image?.getImageUrl()
     }
 
-    // ============================== Episodes ==============================
-    override fun episodeListSelector() = "div.listeps li:has(.epsleft)"
+    override fun animeDetailsParse(document: Document) = SAnime.create().apply {
+        setUrlWithoutDomain(document.location())
+        val details = document.selectFirst(".ngirix .detail")
+        title = document.selectFirst("h1.title")!!.text()
+        thumbnail_url = details?.selectFirst("img")?.getImageUrl()
+        genre = details?.select("a[rel=tag]")?.eachText()?.joinToString()
+        description = details?.select("p")?.eachText()?.joinToString("\n\n")
+    }
+
+    override fun episodeListSelector() = ".ngirix .ep a[href]"
+
+    override fun episodeListParse(response: Response): List<SEpisode> = super.episodeListParse(response).asReversed()
 
     override fun episodeFromElement(element: Element) = SEpisode.create().apply {
-        val ahref = element.selectFirst("a")!!
-        setUrlWithoutDomain(ahref.attr("href"))
-        val num = ahref.text()
-        name = "Episode $num"
-        episode_number = num.trim().toFloatOrNull() ?: 0F
-        date_upload = element.selectFirst("span.date")?.text().let { dateFormatter.tryParse(it) }
+        setUrlWithoutDomain(element.absUrl("href"))
+        val number = element.text()
+        name = "Episode $number"
+        episode_number = number.toFloatOrNull() ?: -1F
     }
 
-    // ============================ Video Links =============================
-    private val mp4uploadExtractor by lazy { Mp4uploadExtractor(client) }
-    private val gdrivePlayerExtractor by lazy { GdrivePlayerExtractor(client) }
-    private val streamTapeExtractor by lazy { StreamTapeExtractor(client) }
-    private val yourUploadExtractor by lazy { YourUploadExtractor(client) }
-    private val okruExtractor by lazy { OkruExtractor(client) }
+    override fun videoListParse(response: Response): List<Video> {
+        val document = response.useAsJsoup()
+        val servers = document.select(".servers a[data-video]")
+            .ifEmpty { document.select("iframe#tontonin[src]") }
 
-    override suspend fun getVideoList(url: String, name: String): List<Video> = with(name) {
-        when {
-            contains("streamtape") -> streamTapeExtractor.videoFromUrl(url)?.let(::listOf).orEmpty()
+        return servers.parallelCatchingFlatMapBlocking { server ->
+            val embedUrl = server.absUrl(if (server.hasAttr("data-video")) "data-video" else "src")
+                .takeIf(String::isNotBlank) ?: return@parallelCatchingFlatMapBlocking emptyList()
+            val embedHeaders = headers.newBuilder().set("Referer", document.location()).build()
+            val player = client.newCall(GET(embedUrl, embedHeaders)).awaitSuccess().useAsJsoup()
+            val origin = player.location().toHttpUrl().newBuilder()
+                .encodedPath("/")
+                .query(null)
+                .fragment(null)
+                .build()
+            val mediaHeaders = headers.newBuilder().set("Referer", origin.toString()).build()
 
-            contains("mp4") -> mp4uploadExtractor.videosFromUrl(url, headers)
-
-            contains("yourupload") -> yourUploadExtractor.videoFromUrl(url, headers)
-
-            url.contains("ok.ru") -> okruExtractor.videosFromUrl(url)
-
-            contains("gdrive") -> {
-                val gdriveUrl = when {
-                    baseUrl in url -> "https:" + url.toHttpUrl().queryParameter("data")!!
-                    else -> url
-                }
-                gdrivePlayerExtractor.videosFromUrl(gdriveUrl, "Gdrive", headers)
+            val sources = player.select("video source[src], video[src]").map { it.absUrl("src") }
+            val playlistUrls = player.select("script").flatMap { script ->
+                jwPlayerFile.findAll(script.data()).map { it.groupValues[1] }.toList()
             }
+            val name = server.text().ifEmpty { "AnimeIndo" }
 
-            else -> {
-                // just to detect video hosts easily
-                Log.i("AnimeIndo", "Unrecognized at getVideoList => Name -> $name || URL => $url")
-                emptyList()
+            (sources + playlistUrls).filter(String::isNotBlank).distinct().map { url ->
+                Video(url, name, url, mediaHeaders)
             }
-        }
+        }.sortedByDescending { ".m3u8" in it.videoUrl }
+    }
+
+    private companion object {
+        val jwPlayerFile = Regex("""["']?file["']?\s*:\s*["'](https?://[^"']+\.(?:m3u8|mp4)(?:\?[^"']*)?)["']""")
     }
 }
