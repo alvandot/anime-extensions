@@ -17,6 +17,8 @@ import keiyoushi.source.model.SAnimeUpdate
 import keiyoushi.utils.parseAs
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import okhttp3.CacheControl
 import okhttp3.FormBody
 import okhttp3.Headers
@@ -78,7 +80,12 @@ abstract class Javtiful : AniSource() {
         return parseVideos(client.get(listingUrl).use { it.asJsoup() }, listingUrl.host, page)
     }
 
-    private fun parseVideos(document: Document, host: String, page: Int): AnimesPage {
+    private fun parseVideos(
+        document: Document,
+        host: String,
+        page: Int,
+        previews: MutableMap<String, String>? = null,
+    ): AnimesPage {
         val items = document.select(".front-video-card, .video-card").mapNotNull { card ->
             if (card.hasClass("video-card--partner") || card.hasClass("front-partner-card")) return@mapNotNull null
             val link = card.selectFirst(".front-video-title[href], .video-card__title[href], a[href*=\"/video/\"]") ?: return@mapNotNull null
@@ -90,6 +97,10 @@ abstract class Javtiful : AniSource() {
             SAnime.create().apply {
                 setUrlWithoutDomain(url.toString())
                 title = name
+                card.selectFirst("[data-front-video-preview-src]")
+                    ?.absUrl("data-front-video-preview-src")
+                    ?.takeIf { it.startsWith("https://") }
+                    ?.let { previews?.putIfAbsent(this.url, it) }
                 thumbnail_url = card.selectFirst("img")?.let { image ->
                     sequenceOf("data-front-lazy-src", "data-front-lazy-current-src", "src")
                         .map(image::absUrl)
@@ -146,14 +157,15 @@ abstract class Javtiful : AniSource() {
         if (!fetchEpisodes) return SAnimeUpdate(anime, episodes)
 
         val videos = linkedMapOf<String, SAnime>()
+        val previews = mutableMapOf<String, String>()
         var page = 1
-        var listing = parseVideos(document, profile.host, page)
+        var listing = parseVideos(document, profile.host, page, previews)
         while (true) {
             val priorCount = videos.size
             listing.animes.forEach { videos.putIfAbsent(it.url, it) }
             if (!listing.hasNextPage || videos.size == priorCount) break
             val next = profile.newBuilder().setQueryParameter("page", (++page).toString()).build()
-            listing = parseVideos(client.get(next).use { it.asJsoup() }, profile.host, page)
+            listing = parseVideos(client.get(next).use { it.asJsoup() }, profile.host, page, previews)
         }
         return SAnimeUpdate(
             anime,
@@ -162,6 +174,9 @@ abstract class Javtiful : AniSource() {
                     url = video.url
                     name = video.title
                     preview_url = video.thumbnail_url
+                    previews[video.url]?.let { preview ->
+                        setEpisodeMemo?.invoke(this, JsonObject(mapOf("javtiful.preview" to JsonPrimitive(preview))))
+                    }
                     episode_number = (videos.size - index).toFloat()
                 }
             },
@@ -368,6 +383,12 @@ abstract class Javtiful : AniSource() {
     )
 
     private companion object {
+        // Aniyomi exposes episode memo metadata, while other lib 16 hosts may omit it.
+        val setEpisodeMemo by lazy {
+            SEpisode::class.java.methods.firstOrNull {
+                it.name == "setMemo" && it.parameterTypes.contentEquals(arrayOf(JsonObject::class.java))
+            }
+        }
         val MEDIA_TOKEN = Regex("/playback/token=([0-9a-f]+)")
     }
 }
