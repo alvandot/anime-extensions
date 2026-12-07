@@ -11,6 +11,10 @@ import eu.kanade.tachiyomi.network.awaitSuccess
 import keiyoushi.annotation.Source
 import keiyoushi.utils.parallelCatchingFlatMapBlocking
 import keiyoushi.utils.useAsJsoup
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
 import okhttp3.Response
@@ -22,7 +26,11 @@ abstract class AnimeIndo : AnimeStream() {
 
     override val fetchFilters = false
 
-    override fun popularAnimeRequest(page: Int) = latestUpdatesRequest(page)
+    private val directoryUrl get() = "$baseUrl/anime-list/"
+    private val popularCatalogLock = Mutex()
+    private var popularCatalog: List<SAnime> = emptyList()
+
+    override fun popularAnimeRequest(page: Int) = latestUpdatesRequest(1)
 
     override fun popularAnimeSelector() = ".nganan table.ztable"
 
@@ -31,20 +39,42 @@ abstract class AnimeIndo : AnimeStream() {
         element.selectFirst("td.zvithumb img"),
     )
 
-    override fun popularAnimeNextPageSelector() = latestUpdatesNextPageSelector()
+    override fun popularAnimeNextPageSelector(): String? = null
 
-    override fun popularAnimeParse(response: Response): AnimesPage {
-        val isFirstPage = response.request.url.encodedPath == "/"
-        val document = response.useAsJsoup()
-        val ranked = document.select(popularAnimeSelector()).map(::popularAnimeFromElement)
-        val recent = document.select(latestUpdatesSelector()).map(::latestUpdatesFromElement)
-        val rankedUrls = ranked.mapTo(hashSetOf()) { it.url }
+    override suspend fun getPopularAnime(page: Int): AnimesPage {
+        val catalog = popularCatalogLock.withLock {
+            if (page == 1 || popularCatalog.isEmpty()) {
+                popularCatalog = loadPopularCatalog()
+            }
+            popularCatalog
+        }
+        val start = ((page.toLong() - 1) * POPULAR_PAGE_SIZE).coerceIn(0, catalog.size.toLong()).toInt()
+        val end = (start + POPULAR_PAGE_SIZE).coerceAtMost(catalog.size)
+        val results = catalog.subList(start, end).map { entry ->
+            SAnime.create().apply {
+                url = entry.url
+                title = entry.title
+                thumbnail_url = entry.thumbnail_url
+            }
+        }
+        return AnimesPage(results, end < catalog.size)
+    }
 
-        // The site ranks only the titles in the sidebar. Fill the rest with recent series.
-        val anime = ranked.takeIf { isFirstPage }.orEmpty() +
-            recent.filterNot { it.url in rankedUrls }.distinctBy { it.url }
-        val hasNextPage = document.selectFirst(popularAnimeNextPageSelector()) != null
-        return AnimesPage(anime, hasNextPage)
+    private suspend fun loadPopularCatalog(): List<SAnime> = coroutineScope {
+        val home = async { client.newCall(popularAnimeRequest(1)).awaitSuccess().useAsJsoup() }
+        val directory = client.newCall(GET(directoryUrl, headers)).awaitSuccess().useAsJsoup()
+            .select(DIRECTORY_SELECTOR)
+            .map { animeFromLink(it, null) }
+        check(directory.isNotEmpty()) { "AnimeIndo directory is empty" }
+
+        val homepage = home.await()
+        val ranked = homepage.select(popularAnimeSelector()).map(::popularAnimeFromElement)
+        val canonicalUrls = directory.mapTo(hashSetOf()) { it.url }
+        val recent = homepage.select(latestUpdatesSelector()).map(::latestUpdatesFromElement)
+            .filter { it.url in canonicalUrls }
+
+        // Use canonical directory links for the full catalog.
+        (ranked + recent + directory).distinctBy { it.url }
     }
 
     override fun latestUpdatesRequest(page: Int) = GET(
@@ -67,7 +97,7 @@ abstract class AnimeIndo : AnimeStream() {
     override fun latestUpdatesNextPageSelector() = ".ngiri .pag a:matchesOwn(^»$)"
 
     override fun searchAnimeRequest(page: Int, query: String, filters: AnimeFilterList): Request {
-        if (query.isBlank()) return GET("$baseUrl/anime-list/", headers)
+        if (query.isBlank()) return GET(directoryUrl, headers)
 
         val url = baseUrl.toHttpUrl().newBuilder()
             .addPathSegment("search.php")
@@ -76,7 +106,7 @@ abstract class AnimeIndo : AnimeStream() {
         return GET(url, headers)
     }
 
-    override fun searchAnimeSelector() = "table.otable:has(td.videsc a[href]), .anime-list li a[href]"
+    override fun searchAnimeSelector() = "table.otable:has(td.videsc a[href]), $DIRECTORY_SELECTOR"
 
     override fun searchAnimeFromElement(element: Element) = if (element.tagName() == "a") {
         animeFromLink(element, null)
@@ -145,6 +175,9 @@ abstract class AnimeIndo : AnimeStream() {
     }
 
     private companion object {
+        const val POPULAR_PAGE_SIZE = 24
+        const val DIRECTORY_SELECTOR = ".anime-list li a[href^=/anime/]"
+
         val jwPlayerFile = Regex("""["']?file["']?\s*:\s*["'](https?://[^"']+\.(?:m3u8|mp4)(?:\?[^"']*)?)["']""")
     }
 }
