@@ -995,19 +995,19 @@
         "name": "AnimeIndo",
         "packageName": "eu.kanade.tachiyomi.animeextension.id.animeindo",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.animeindo-v14.33.apk",
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.animeindo-v14.34.apk",
           "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.animeindo.png"
         },
         "extensionLib": "14",
-        "versionCode": "33",
-        "versionName": "14.33",
+        "versionCode": "34",
+        "versionName": "14.34",
         "contentWarning": "CONTENT_WARNING_SAFE",
         "sources": [
           {
             "id": "2019695674801188380",
             "name": "AnimeIndo",
             "language": "id",
-            "homeUrl": "https://animeindo.skin"
+            "homeUrl": "https://anime-indo.lol"
           }
         ]
       },
@@ -1015,19 +1015,19 @@
         "name": "Kuramanime",
         "packageName": "eu.kanade.tachiyomi.animeextension.id.kuramanime",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.kuramanime-v14.26.apk",
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.kuramanime-v14.27.apk",
           "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.kuramanime.png"
         },
         "extensionLib": "14",
-        "versionCode": "26",
-        "versionName": "14.26",
+        "versionCode": "27",
+        "versionName": "14.27",
         "contentWarning": "CONTENT_WARNING_SAFE",
         "sources": [
           {
             "id": "4677878836897500878",
             "name": "Kuramanime",
             "language": "id",
-            "homeUrl": "https://v8.kuramanime.tel"
+            "homeUrl": "https://v20.kuramanime.ing"
           }
         ]
       },
@@ -1035,19 +1035,19 @@
         "name": "Kuronime",
         "packageName": "eu.kanade.tachiyomi.animeextension.id.kuronime",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.kuronime-v14.14.apk",
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.kuronime-v14.15.apk",
           "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.kuronime.png"
         },
         "extensionLib": "14",
-        "versionCode": "14",
-        "versionName": "14.14",
+        "versionCode": "15",
+        "versionName": "14.15",
         "contentWarning": "CONTENT_WARNING_SAFE",
         "sources": [
           {
             "id": "2083695115646974607",
             "name": "Kuronime",
             "language": "id",
-            "homeUrl": "https://tv1.kuronime.vip"
+            "homeUrl": "https://kuronime.sbs"
           }
         ]
       },
@@ -1115,19 +1115,19 @@
         "name": "Oploverz",
         "packageName": "eu.kanade.tachiyomi.animeextension.id.oploverz",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.oploverz-v16.30.apk",
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.oploverz-v16.31.apk",
           "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.oploverz.png"
         },
         "extensionLib": "16",
-        "versionCode": "30",
-        "versionName": "16.30",
+        "versionCode": "31",
+        "versionName": "16.31",
         "contentWarning": "CONTENT_WARNING_SAFE",
         "sources": [
           {
             "id": "2573103800968432770",
             "name": "Oploverz",
             "language": "id",
-            "homeUrl": "https://oploverz.site"
+            "homeUrl": "https://oploverz.xin"
           }
         ]
       },
