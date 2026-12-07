@@ -13,6 +13,7 @@ import eu.kanade.tachiyomi.util.asJsoup
 import keiyoushi.annotation.Source
 import keiyoushi.utils.ParsedAnimeHttpLegacySource
 import keiyoushi.utils.getPreferencesLazy
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
 import okhttp3.Response
 import org.jsoup.nodes.Document
@@ -30,23 +31,23 @@ abstract class Xnxx :
 
     private val preferences by getPreferencesLazy()
 
-    override fun popularAnimeSelector(): String = "div[id*='video_'].thumb-block"
+    override fun popularAnimeSelector() = ".thumb-block:has(.thumb > a[href^=/video-]):has(.thumb-under a[href^=/video-])"
 
     override fun popularAnimeRequest(page: Int): Request {
-        val sdf = SimpleDateFormat("yyyy-MM", Locale.getDefault())
-        val currentDate = sdf.format(Date())
-        return GET("$baseUrl/best/$currentDate/${page - 1}")
+        val month = SimpleDateFormat("yyyy-MM", Locale.ROOT).format(Date())
+        return GET("$baseUrl/best/$month/${page - 1}", headers)
     }
 
-    override fun popularAnimeFromElement(element: Element): SAnime {
-        val anime = SAnime.create()
-        anime.setUrlWithoutDomain("$baseUrl${element.select("div.thumb-inside div.thumb > a").attr("href")}")
-        anime.title = element.select("div.thumb-under > p > a").text()
-        anime.thumbnail_url = element.select("div.thumb-inside div.thumb img[id*='pic_']").attr("data-src")
-        return anime
+    override fun popularAnimeFromElement(element: Element) = SAnime.create().apply {
+        val link = element.selectFirst(".thumb-under a[href^=/video-]")!!
+        setUrlWithoutDomain(link.absUrl("href"))
+        title = link.attr("title").ifBlank { link.text() }
+        thumbnail_url = element.selectFirst(".thumb > a img")?.let { image ->
+            image.absUrl("data-src").ifBlank { image.absUrl("src") }
+        }
     }
 
-    override fun popularAnimeNextPageSelector(): String = "#content-thumbs div.pagination ul li a.next"
+    override fun popularAnimeNextPageSelector() = "div.pagination a.next[href]"
 
     override fun episodeListParse(response: Response): List<SEpisode> {
         val episodes = mutableListOf<SEpisode>()
@@ -99,14 +100,19 @@ abstract class Xnxx :
     }
 
     override fun searchAnimeRequest(page: Int, query: String, filters: AnimeFilterList): Request {
-        val tagFilter = filters.find { it is Tags } as Tags
-        val calcPage = page - 1
-        return when {
-            query.isNotBlank() -> GET("$baseUrl/search/hits/$query/$calcPage", headers)
-            tagFilter.state.isNotBlank() -> GET("$baseUrl/search/hits/${tagFilter.state}/$calcPage")
-            else -> popularAnimeRequest(page)
+        val term = query.trim().ifEmpty {
+            filters.filterIsInstance<Tags>().firstOrNull()?.state.orEmpty().trim()
         }
+        if (term.isEmpty()) return popularAnimeRequest(page)
+
+        val url = baseUrl.toHttpUrl().newBuilder()
+            .addPathSegments("search/hits")
+            .addPathSegment(term)
+            .addPathSegment((page - 1).toString())
+            .build()
+        return GET(url, headers)
     }
+
     override fun searchAnimeFromElement(element: Element) = popularAnimeFromElement(element)
 
     override fun searchAnimeNextPageSelector(): String = popularAnimeNextPageSelector()
