@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.animeextension.id.animeindo
 
 import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
+import eu.kanade.tachiyomi.animesource.model.AnimesPage
 import eu.kanade.tachiyomi.animesource.model.SAnime
 import eu.kanade.tachiyomi.animesource.model.SEpisode
 import eu.kanade.tachiyomi.animesource.model.Video
@@ -21,7 +22,7 @@ abstract class AnimeIndo : AnimeStream() {
 
     override val fetchFilters = false
 
-    override fun popularAnimeRequest(page: Int) = GET("$baseUrl/", headers)
+    override fun popularAnimeRequest(page: Int) = latestUpdatesRequest(page)
 
     override fun popularAnimeSelector() = ".nganan table.ztable"
 
@@ -30,14 +31,28 @@ abstract class AnimeIndo : AnimeStream() {
         element.selectFirst("td.zvithumb img"),
     )
 
-    override fun popularAnimeNextPageSelector(): String? = null
+    override fun popularAnimeNextPageSelector() = latestUpdatesNextPageSelector()
+
+    override fun popularAnimeParse(response: Response): AnimesPage {
+        val isFirstPage = response.request.url.encodedPath == "/"
+        val document = response.useAsJsoup()
+        val ranked = document.select(popularAnimeSelector()).map(::popularAnimeFromElement)
+        val recent = document.select(latestUpdatesSelector()).map(::latestUpdatesFromElement)
+        val rankedUrls = ranked.mapTo(hashSetOf()) { it.url }
+
+        // The site ranks only the titles in the sidebar. Fill the rest with recent series.
+        val anime = ranked.takeIf { isFirstPage }.orEmpty() +
+            recent.filterNot { it.url in rankedUrls }.distinctBy { it.url }
+        val hasNextPage = document.selectFirst(popularAnimeNextPageSelector()) != null
+        return AnimesPage(anime, hasNextPage)
+    }
 
     override fun latestUpdatesRequest(page: Int) = GET(
         if (page == 1) "$baseUrl/" else "$baseUrl/page/$page/",
         headers,
     )
 
-    override fun latestUpdatesSelector() = ".ngiri a[href]:has(.list-anime)"
+    override fun latestUpdatesSelector() = ".ngiri a[href^=/]:not([href^=//]):has(.list-anime)"
 
     override fun latestUpdatesFromElement(element: Element) = SAnime.create().apply {
         val slug = element.absUrl("href").toHttpUrl().encodedPath.trim('/')
