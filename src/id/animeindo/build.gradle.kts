@@ -6,14 +6,14 @@ plugins {
 
 yuzono {
     name = "AnimeIndo"
-    versionCode = 25
+    versionCode = 26
     contentWarning = ContentWarning.SAFE
     libVersion = "14"
     theme = "animestream"
 
     source {
         lang = "id"
-        baseUrl = "https://animeindo.skin"
+        baseUrl = "https://anime-indo.lol"
     }
 }
 
