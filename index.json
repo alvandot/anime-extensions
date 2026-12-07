@@ -995,12 +995,12 @@
         "name": "AnimeIndo",
         "packageName": "eu.kanade.tachiyomi.animeextension.id.animeindo",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.animeindo-v14.36.apk",
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-id.animeindo-v14.37.apk",
           "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.id.animeindo.png"
         },
         "extensionLib": "14",
-        "versionCode": "36",
-        "versionName": "14.36",
+        "versionCode": "37",
+        "versionName": "14.37",
         "contentWarning": "CONTENT_WARNING_SAFE",
         "sources": [
           {
