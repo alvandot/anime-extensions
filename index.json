@@ -915,12 +915,12 @@
         "name": "Xnxx",
         "packageName": "eu.kanade.tachiyomi.animeextension.all.xnxx",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.xnxx-v14.4.apk",
+          "apkUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/apk/aniyomi-all.xnxx-v14.5.apk",
           "iconUrl": "https://raw.githubusercontent.com/alvandot/anime-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.all.xnxx.png"
         },
         "extensionLib": "14",
-        "versionCode": "4",
-        "versionName": "14.4",
+        "versionCode": "5",
+        "versionName": "14.5",
         "contentWarning": "CONTENT_WARNING_NSFW",
         "sources": [
           {
