@@ -40,6 +40,7 @@ abstract class Javtiful : AniSource() {
         ArtistSortFilter(),
         AnimeFilter.Header("Video filters"),
         SortFilter(),
+        AnimeFilter.Header("Most viewed sorts each search results page."),
         VideoTypeFilter(),
         AnimeFilter.Header("Enter a search term to filter by category."),
         CategoryFilter(),
@@ -47,11 +48,11 @@ abstract class Javtiful : AniSource() {
 
     override suspend fun getSearchAnime(page: Int, query: String, filters: AnimeFilterList): AnimesPage {
         if (filters.filterIsInstance<BrowseFilter>().firstOrNull()?.showsArtists == true) {
-            val sort = filters.filterIsInstance<ArtistSortFilter>().firstOrNull()?.selected ?: ArtistSort.POPULAR
+            val sort = filters.filterIsInstance<ArtistSortFilter>().firstOrNull()?.selected ?: ArtistSort.MOST_VIEWED
             return fetchArtists(page, query.trim(), sort)
         }
 
-        val sort = filters.filterIsInstance<SortFilter>().firstOrNull()?.selected ?: SortOption.POPULAR
+        val sort = filters.filterIsInstance<SortFilter>().firstOrNull()?.selected ?: SortOption.MOST_VIEWED
         val videoType = filters.filterIsInstance<VideoTypeFilter>().firstOrNull()?.selected ?: VideoType.ALL
         val categories = filters.filterIsInstance<CategoryFilter>().firstOrNull()?.state.orEmpty().filter { it.state }
         if (query.isBlank()) {
@@ -69,15 +70,25 @@ abstract class Javtiful : AniSource() {
             videoType.searchValue?.let { add("video_type" to it) }
             categories.forEach { add("categories[]" to it.id) }
         }
-        return fetchListing("/search", page, *parameters.toTypedArray())
+        return fetchListing(
+            "/search",
+            page,
+            *parameters.toTypedArray(),
+            sortByViews = sort == SortOption.MOST_VIEWED,
+        )
     }
 
-    private suspend fun fetchListing(path: String, page: Int, vararg parameters: Pair<String, String>): AnimesPage {
+    private suspend fun fetchListing(
+        path: String,
+        page: Int,
+        vararg parameters: Pair<String, String>,
+        sortByViews: Boolean = false,
+    ): AnimesPage {
         val listingUrl = (baseUrl + path).toHttpUrl().newBuilder().apply {
             parameters.forEach { (name, value) -> addQueryParameter(name, value) }
             if (page > 1) addQueryParameter("page", page.toString())
         }.build()
-        return parseVideos(client.get(listingUrl).use { it.asJsoup() }, listingUrl.host, page)
+        return parseVideos(client.get(listingUrl).use { it.asJsoup() }, listingUrl.host, page, sortByViews = sortByViews)
     }
 
     private fun parseVideos(
@@ -85,6 +96,7 @@ abstract class Javtiful : AniSource() {
         host: String,
         page: Int,
         previews: MutableMap<String, String>? = null,
+        sortByViews: Boolean = false,
     ): AnimesPage {
         val items = document.select(".front-video-card, .video-card").mapNotNull { card ->
             if (card.hasClass("video-card--partner") || card.hasClass("front-partner-card")) return@mapNotNull null
@@ -94,7 +106,7 @@ abstract class Javtiful : AniSource() {
             val titleLink = card.selectFirst(".front-video-title, .video-card__title")
             val name = titleLink?.text().orEmpty().ifBlank { titleLink?.attr("title").orEmpty() }
                 .ifBlank { link.attr("title") }.ifBlank { url.pathSegments.last().replace('-', ' ') }
-            SAnime.create().apply {
+            val anime = SAnime.create().apply {
                 setUrlWithoutDomain(url.toString())
                 title = name
                 card.selectFirst("[data-front-video-preview-src]")
@@ -107,15 +119,29 @@ abstract class Javtiful : AniSource() {
                         .firstOrNull { it.isNotBlank() && !it.endsWith(".svg") }
                 }
             }
-        }.distinctBy { it.url }
-        return AnimesPage(items, items.isNotEmpty() && hasNextPage(document, page))
+            val views = if (sortByViews) parseViewCount(card.selectFirst(".video-card__meta")?.text()) else -1L
+            anime to views
+        }.distinctBy { it.first.url }
+        val ordered = if (sortByViews) items.sortedByDescending { it.second } else items
+        return AnimesPage(ordered.map { it.first }, ordered.isNotEmpty() && hasNextPage(document, page))
     }
 
-    private fun hasNextPage(document: Document, page: Int): Boolean =
-        document.select("a[rel=next], .front-pagination a, .pagination a").any { link ->
-            val next = link.absUrl("href").toHttpUrlOrNull()?.queryParameter("page")?.toIntOrNull()
-            next != null && next > page
+    private fun parseViewCount(text: String?): Long {
+        val match = text?.let(VIEW_COUNT::find) ?: return -1L
+        val count = match.groupValues[1].replace(",", "").toDoubleOrNull() ?: return -1L
+        val multiplier = when (match.groupValues[2].uppercase()) {
+            "K" -> 1_000
+            "M" -> 1_000_000
+            "B" -> 1_000_000_000
+            else -> 1
         }
+        return (count * multiplier).toLong()
+    }
+
+    private fun hasNextPage(document: Document, page: Int): Boolean = document.select("a[rel=next], .front-pagination a, .pagination a").any { link ->
+        val next = link.absUrl("href").toHttpUrlOrNull()?.queryParameter("page")?.toIntOrNull()
+        next != null && next > page
+    }
 
     private suspend fun fetchArtists(page: Int, query: String, sort: ArtistSort): AnimesPage {
         val directory = (baseUrl + "/actresses").toHttpUrl().newBuilder().apply {
@@ -321,7 +347,7 @@ abstract class Javtiful : AniSource() {
     }
 
     private enum class ArtistSort(val label: String, val value: String?) {
-        POPULAR("Most viewed", "popular"),
+        MOST_VIEWED("Most viewed", "popular"),
         LATEST("Latest", null),
         TODAY("Added today", "added_today"),
         WEEK("Added this week", "added_week"),
@@ -335,10 +361,10 @@ abstract class Javtiful : AniSource() {
     private enum class SortOption(val label: String, val searchValue: String, val catalogValue: String) {
         RELEVANT("Default", "relevant", "most_viewed"),
         LATEST("Latest", "latest", ""),
-        POPULAR("Popular", "popular", "most_viewed"),
+        MOST_VIEWED("Most viewed", "popular", "most_viewed"),
     }
 
-    private class SortFilter : AnimeFilter.Select<String>("Sort by", SortOption.entries.map { it.label }.toTypedArray(), SortOption.POPULAR.ordinal) {
+    private class SortFilter : AnimeFilter.Select<String>("Sort by", SortOption.entries.map { it.label }.toTypedArray(), SortOption.MOST_VIEWED.ordinal) {
         val selected: SortOption get() = SortOption.entries[state]
     }
 
@@ -389,6 +415,7 @@ abstract class Javtiful : AniSource() {
                 it.name == "setMemo" && it.parameterTypes.contentEquals(arrayOf(JsonObject::class.java))
             }
         }
+        val VIEW_COUNT = Regex("""^([\d,.]+)\s*([KMB]?)\s+views?\b""", RegexOption.IGNORE_CASE)
         val MEDIA_TOKEN = Regex("/playback/token=([0-9a-f]+)")
     }
 }
