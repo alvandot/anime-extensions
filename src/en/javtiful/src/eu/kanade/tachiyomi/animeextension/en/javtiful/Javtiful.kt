@@ -157,11 +157,9 @@ abstract class Javtiful : AniSource() {
                 ?: return@mapNotNull null
             SAnime.create().apply {
                 title = artistName
-                setUrlWithoutDomain(
-                    profile.newBuilder().apply {
-                        sort.value?.let { setQueryParameter("sort", it) }
-                    }.build().toString(),
-                )
+                setUrlWithoutDomain(profile.newBuilder().apply {
+                    sort.value?.let { setQueryParameter("sort", it) }
+                }.build().toString())
                 thumbnail_url = card.selectFirst("img[src]")?.absUrl("src")
                 description = card.selectFirst(".directory-card__count")?.text()
             }
@@ -229,14 +227,12 @@ abstract class Javtiful : AniSource() {
         return SAnimeUpdate(
             anime = anime,
             episodes = if (fetchEpisodes) {
-                listOf(
-                    SEpisode.create().apply {
-                        url = anime.url
-                        name = anime.title
-                        preview_url = anime.thumbnail_url
-                        episode_number = 1F
-                    },
-                )
+                listOf(SEpisode.create().apply {
+                    url = anime.url
+                    name = anime.title
+                    preview_url = anime.thumbnail_url
+                    episode_number = 1F
+                })
             } else {
                 episodes
             },
@@ -385,33 +381,32 @@ abstract class Javtiful : AniSource() {
 
     private class Category(label: String, val id: String) : AnimeFilter.CheckBox(label)
 
-    private class CategoryFilter :
-        AnimeFilter.Group<Category>(
-            "Categories",
-            listOf(
-                Category("Big Tits", "3"),
-                Category("Beautiful Girl", "26"),
-                Category("Married Woman", "23"),
-                Category("Amateur", "34"),
-                Category("Mature Woman", "226"),
-                Category("School Girls", "30"),
-                Category("Drama", "24"),
-                Category("Affair", "4"),
-                Category("Office Lady", "29"),
-                Category("Female Student", "31"),
-                Category("Cosplay", "225"),
-                Category("Female Teacher", "21"),
-                Category("Chinese AV", "230"),
-                Category("BBW", "25"),
-                Category("Nurse", "32"),
-                Category("Milf", "22"),
-                Category("Female Boss", "229"),
-                Category("Sister-in-law", "28"),
-                Category("Female Investigator", "231"),
-                Category("Hypnosis", "27"),
-                Category("Housekeeper", "33"),
-            ),
-        )
+    private class CategoryFilter : AnimeFilter.Group<Category>(
+        "Categories",
+        listOf(
+            Category("Big Tits", "3"),
+            Category("Beautiful Girl", "26"),
+            Category("Married Woman", "23"),
+            Category("Amateur", "34"),
+            Category("Mature Woman", "226"),
+            Category("School Girls", "30"),
+            Category("Drama", "24"),
+            Category("Affair", "4"),
+            Category("Office Lady", "29"),
+            Category("Female Student", "31"),
+            Category("Cosplay", "225"),
+            Category("Female Teacher", "21"),
+            Category("Chinese AV", "230"),
+            Category("BBW", "25"),
+            Category("Nurse", "32"),
+            Category("Milf", "22"),
+            Category("Female Boss", "229"),
+            Category("Sister-in-law", "28"),
+            Category("Female Investigator", "231"),
+            Category("Hypnosis", "27"),
+            Category("Housekeeper", "33"),
+        ),
+    )
 
     private companion object {
         // Aniyomi exposes episode memo metadata, while other lib 16 hosts may omit it.
