@@ -2,7 +2,7 @@ name: Publish Aniyomi preview APK
 on:
   push:
     branches: [aniyomi-preview-10s-apk]
-    paths: ['downloads/preview-parts/**']
+    paths: ['downloads/copy-link/parts/**']
 permissions:
   contents: write
 jobs:
@@ -10,13 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Reassemble, verify and publish downloads
+      - name: Verify and publish the APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          cd downloads
-          cat preview-parts/aniyomi.part-* > aniyomi-preview-10s-arm64.apk
-          sha256sum -c preview-parts/SHA256SUMS
-          gh release upload aniyomi-preview-10s-v1 aniyomi-preview-10s-arm64.apk javtiful-16.7.apk aniyomi-preview-10s.patch
-          gh release edit aniyomi-preview-10s-v1 --draft=false --latest=false
+          cd downloads/copy-link
+          cat parts/aniyomi.part-* > aniyomi-preview-10s-copy-link-arm64.apk
+          sha256sum -c parts/SHA256SUMS
+          gh release upload aniyomi-preview-10s-v2 aniyomi-preview-10s-copy-link-arm64.apk aniyomi-preview-10s-copy-link.patch
+          gh release edit aniyomi-preview-10s-v2 --draft=false --latest=false
